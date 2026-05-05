@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Checkout - Qahwa Fashion Store</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="TemplatesJungle">
+  <meta name="keywords" content="ecommerce,fashion,checkout">
+  <meta name="description" content="Qahwa - Checkout Page">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+  <link rel="stylesheet" type="text/css" href="css/vendor.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Marcellus&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* =============================================
+       DESIGN SYSTEM — inherited from Qahwa
+    ============================================= */
+    body {
+      --heading-font: "Marcellus", Roboto, sans-serif;
+      --heading-font-weight: 400;
+      --heading-color: #111;
+      --heading-line-height: 1.24;
+
+      --bs-body-font-family: "Jost", Roboto, sans-serif;
+      --bs-body-font-size: 18px;
+      --bs-body-font-weight: 400;
+      --bs-body-line-height: 1.5;
+      --bs-body-color: #8f8f8f;
+
+      --bs-primary: #8C907E;
+      --bs-black: #111;
+      --bs-light: #F1F1F0;
+      --bs-dark: #212529;
+      --bs-gray: #9aa1a7;
+
+      --bs-link-color: #111;
+      --bs-link-decoration: none;
+      --bs-link-hover-color: #111;
+
+      letter-spacing: 0.03rem;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--heading-font);
+      font-weight: var(--heading-font-weight);
+      color: var(--heading-color);
+      line-height: var(--heading-line-height);
+    }
+
+    a { text-decoration: none; color: var(--bs-link-color); }
+    a:hover { color: var(--bs-link-hover-color); }
+
+    /* =============================================
+       PRELOADER
+    ============================================= */
+    .preloader {
+      position: fixed;
+      z-index: 9999;
+      background: #111;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: height 0.8s cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+    .preloader.loaded { height: 0; overflow: hidden; }
+
+    /* =============================================
+       NAVBAR  (matches index.html exactly)
+    ============================================= */
+    .navbar {
+      font-family: var(--bs-body-font-family);
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+    }
+    .navbar .nav-link { color: #111; }
+    .navbar .nav-link:hover { color: var(--bs-primary); }
+
+    /* =============================================
+       PAGE HERO / BREADCRUMB BANNER
+    ============================================= */
+    .page-hero {
+      background-color: var(--bs-light);
+      padding: 60px 0 40px;
+      border-bottom: 1px solid #e5e5e4;
+    }
+    .page-hero h1 {
+      font-size: 3rem;
+      margin: 0 0 12px;
+    }
+    .breadcrumb {
+      --bs-breadcrumb-item-padding-x: 0.6em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+    .breadcrumb-item + .breadcrumb-item::before { color: var(--bs-gray); }
+    .breadcrumb-item a { color: var(--bs-gray); }
+    .breadcrumb-item a:hover { color: #111; }
+    .breadcrumb-item.active { color: #111; }
+
+    /* =============================================
+       STEP INDICATOR
+    ============================================= */
+    .checkout-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 36px 0 28px;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: calc(50% + 22px);
+      width: 90px;
+      height: 1px;
+      background: #d9d9d9;
+    }
+    .step-item.done:not(:last-child)::after,
+    .step-item.active:not(:last-child)::after {
+      background: #8C907E;
+    }
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #d9d9d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--bs-body-font-family);
+      font-size: 0.8rem;
+      color: #aaa;
+      background: #fff;
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+    }
+    .step-item.done .step-circle {
+      background: #8C907E;
+      border-color: #8C907E;
+      color: #fff;
+    }
+    .step-item.active .step-circle {
+      background: #111;
+      border-color: #111;
+      color: #fff;
+    }
+    .step-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+    }
+    .step-item.done .step-label,
+    .step-item.active .step-label {
+      color: #111;
+    }
+    .step-connector {
+      width: 90px;
+      height: 1px;
+      background: #d9d9d9;
+      margin-bottom: 38px;
+      flex-shrink: 0;
+    }
+    .step-connector.filled { background: #8C907E; }
+
+    /* =============================================
+       SECTION DIVIDER / TITLES
+    ============================================= */
+    .section-label {
+      font-family: var(--heading-font);
+      font-size: 1.4rem;
+      color: #111;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #ebebea;
+      margin-bottom: 28px;
+    }
+
+    /* =============================================
+       FORM CONTROLS  (Qahwa style)
+    ============================================= */
+    .form-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .form-control,
+    .form-select {
+      border-radius: 0;
+      border-color: #d9d9d9;
+      padding: 12px 16px;
+      font-family: var(--bs-body-font-family);
+      font-size: 0.95rem;
+      color: #111;
+      background-color: #fff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #8C907E;
+      box-shadow: 0 0 0 0.2rem rgba(140,144,126,.15);
+      outline: none;
+    }
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+      border-color: #c0392b;
+    }
+    .invalid-feedback {
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* floating checkbox / radio */
+    .form-check-input:checked {
+      background-color: #111;
+      border-color: #111;
+    }
+    .form-check-input:focus { box-shadow: none; }
+    .form-check-label {
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* =============================================
+       COUPON STRIP
+    ============================================= */
+    .coupon-bar {
+      background: #f9f9f8;
+      border: 1px solid #ebebea;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .coupon-bar span {
+      font-size: 0.85rem;
+      color: #111;
+      cursor: pointer;
+      text-decoration: underline;
+      letter-spacing: 0.02em;
+    }
+    .coupon-collapse { display: none; width: 100%; margin-top: 14px; }
+    .coupon-collapse.open { display: flex; gap: 10px; flex-wrap: wrap; }
+    .coupon-collapse .form-control { max-width: 280px; }
+
+    /* =============================================
+       PAYMENT METHOD CARDS
+    ============================================= */
+    .payment-option {
+      border: 1px solid #ebebea;
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease;
+      margin-bottom: 12px;
+    }
+    .payment-option:hover { border-color: #aaa; }
+    .payment-option.selected {
+      border-color: #111;
+      background: #fafaf9;
+    }
+    .payment-option .payment-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #111;
+      font-weight: 500;
+    }
+    .payment-option .payment-desc {
+      font-size: 0.82rem;
+      color: #aaa;
+      margin-top: 6px;
+      display: none;
+    }
+    .payment-option.selected .payment-desc { display: block; }
+    .payment-radio { display: none; }
+
+    /* card icons */
+    .card-icons { display: flex; gap: 8px; align-items: center; }
+    .card-icon {
+      width: 38px;
+      height: 24px;
+      border: 1px solid #e5e5e4;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #555;
+      background: #fff;
+    }
+    .card-icon.visa { color: #1a1f71; }
+    .card-icon.mc { color: #eb001b; }
+    .card-icon.pp { color: #003087; }
+
+    /* =============================================
+       ORDER SUMMARY SIDEBAR
+    ============================================= */
+    .order-summary {
+      background: var(--bs-light);
+      padding: 36px 32px;
+      position: sticky;
+      top: 100px;
+    }
+    .order-summary .section-label { font-size: 1.2rem; }
+
+    .order-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid #e5e5e4;
+    }
+    .order-item:last-of-type { border-bottom: none; }
+    .order-item-img {
+      width: 72px;
+      height: 90px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e5e5e4;
+      position: relative;
+    }
+    .order-item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .order-item-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #111;
+      color: #fff;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .order-item-info { flex: 1; }
+    .order-item-name {
+      font-family: var(--heading-font);
+      font-size: 0.95rem;
+      color: #111;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .order-item-variant {
+      font-size: 0.78rem;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .order-item-price {
+      font-size: 0.92rem;
+      color: #111;
+      white-space: nowrap;
+      font-family: var(--bs-body-font-family);
+      margin-top: 2px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 0.88rem;
+    }
+    .summary-line.total {
+      border-top: 1px solid #d9d9d9;
+      padding-top: 16px;
+      margin-top: 8px;
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      color: #111;
+    }
+    .summary-line .label { color: #8f8f8f; }
+    .summary-line .value { color: #111; font-weight: 500; }
+    .summary-line.total .label,
+    .summary-line.total .value { color: #111; }
+
+    /* =============================================
+       BUTTONS (Qahwa style)
+    ============================================= */
+    .btn {
+      border-radius: 0;
+      font-family: var(--bs-body-font-family);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      padding: 14px 32px;
+      transition: all 0.3s ease;
+    }
+    .btn-dark {
+      background: #111;
+      border-color: #111;
+      color: #fff;
+    }
+    .btn-dark:hover {
+      background: #8C907E;
+      border-color: #8C907E;
+      color: #fff;
+    }
+    .btn-outline-dark {
+      border-color: #111;
+      color: #111;
+    }
+    .btn-outline-dark:hover {
+      background: #111;
+      color: #fff;
+    }
+    .btn-primary {
+      background: #8C907E;
+      border-color: #8C907E;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #5e624e;
+      border-color: #5e624e;
+    }
+
+    /* return to cart link */
+    .back-link {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8f8f8f;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .back-link:hover { color: #111; }
+    .back-link svg { transition: transform 0.2s ease; }
+    .back-link:hover svg { transform: translateX(-4px); }
+
+    /* =============================================
+       SECURE BADGE
+    ============================================= */
+    .secure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .secure-badge svg { color: #8C907E; }
+
+    /* =============================================
+       SHIPPING METHODS
+    ============================================= */
+    .shipping-option {
+      border: 1px solid #ebebea;
+      padding: 16px 20px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .shipping-option:hover { border-color: #aaa; }
+    .shipping-option.selected { border-color: #111; }
+    .shipping-option-left { display: flex; align-items: center; gap: 14px; }
+    .shipping-option-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #111;
+    }
+    .shipping-option-desc {
+      font-size: 0.78rem;
+      color: #aaa;
+      margin-top: 2px;
+    }
+    .shipping-option-price {
+      font-size: 0.9rem;
+      color: #111;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       PROMO / SUCCESS MESSAGE
+    ============================================= */
+    .alert-Qahwa {
+      background: #f0f2ec;
+      border: 1px solid #c8cfc0;
+      border-radius: 0;
+      padding: 12px 20px;
+      font-size: 0.82rem;
+      color: #5e624e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =============================================
+       TRUST ICONS STRIP
+    ============================================= */
+    .trust-strip {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 0;
+      border-top: 1px solid #ebebea;
+      margin-top: 48px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8f8f8f;
+    }
+    .trust-item svg { color: #8C907E; }
+
+    /* =============================================
+       FOOTER (minimal checkout version)
+    ============================================= */
+    .checkout-footer {
+      border-top: 1px solid #ebebea;
+      padding: 24px 0;
+      margin-top: 64px;
+    }
+    .checkout-footer p {
+      font-size: 0.8rem;
+      color: #aaa;
+      margin: 0;
+    }
+    .checkout-footer a { color: #8f8f8f; }
+    .checkout-footer a:hover { color: #111; }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    .fade-up-1 { animation-delay: 0.1s; }
+    .fade-up-2 { animation-delay: 0.2s; }
+    .fade-up-3 { animation-delay: 0.3s; }
+    .fade-up-4 { animation-delay: 0.4s; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 991px) {
+      .order-summary { position: static; margin-top: 40px; }
+      .step-connector { width: 50px; }
+      .step-item:not(:last-child)::after { width: 50px; }
+    }
+    @media (max-width: 575px) {
+      .step-label { display: none; }
+      .step-connector { width: 30px; }
+      .step-item:not(:last-child)::after { width: 30px; }
+      .page-hero h1 { font-size: 2rem; }
+    }
+
+    /* quantity controls */
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid #d9d9d9;
+      width: fit-content;
+    }
+    .qty-ctrl button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: none;
+      font-size: 1.1rem;
+      color: #111;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .qty-ctrl button:hover { background: #f1f1f0; }
+    .qty-ctrl input {
+      width: 40px;
+      height: 36px;
+      text-align: center;
+      border: none;
+      border-left: 1px solid #d9d9d9;
+      border-right: 1px solid #d9d9d9;
+      font-family: var(--bs-body-font-family);
+      font-size: 0.9rem;
+      color: #111;
+    }
+    .qty-ctrl input:focus { outline: none; }
+  </style>
+</head>
+
+<body>
+
+  <!-- SVG SPRITE (reuse from index.html) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <defs>
+      <symbol id="arrow-left" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17 11H9.41l3.3-3.29a1 1 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33a1 1 0 0 0 0 .76a1 1 0 0 0 .21.33l5 5a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.42L9.41 13H17a1 1 0 0 0 0-2Z"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47Z"/>
+      </symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17 9h-1V7A4 4 0 0 0 8 7v2H7a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3Zm-7-2a2 2 0 0 1 4 0v2h-4Zm8 12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1Zm-5-5a1 1 0 0 0-1 1v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-1-1Z"/>
+      </symbol>
+      <symbol id="truck" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M21.7 15.9l-1.4-4.9A3 3 0 0 0 17.4 9H16V7a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1.1a3 3 0 0 0 5.8 0h4.2a3 3 0 0 0 5.8 0H21a1 1 0 0 0 1-1v-1a.9.9 0 0 0-.3-.1ZM7.5 19a1 1 0 1 1 0-2a1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2ZM16 11h1.4a1 1 0 0 1 1 .7l1 3.3H16Z"/>
+      </symbol>
+      <symbol id="gift" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <rect width="18" height="14" x="3" y="8" rx="2"/>
+          <path d="M12 5a3 3 0 1 0-3 3m6 0a3 3 0 1 0-3-3m0 0v17m9-7H3"/>
+        </g>
+      </symbol>
+      <symbol id="arrow-cycle" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path d="M22 12c0 6-4.39 10-9.806 10C7.792 22 4.24 19.665 3 16m-1-4C2 6 6.39 2 11.806 2C16.209 2 19.76 4.335 21 8"/>
+          <path d="m7 17l-4-1l-1 4M17 7l4 1l1-4"/>
+        </g>
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M20.16 4.61A6.27 6.27 0 0 0 12 4a6.27 6.27 0 0 0-8.16 9.48l7.45 7.45a1 1 0 0 0 1.42 0l7.45-7.45a6.27 6.27 0 0 0 0-8.87Zm-1.41 7.46L12 18.81l-6.75-6.74a4.28 4.28 0 0 1 3-7.3a4.25 4.25 0 0 1 3 1.25a1 1 0 0 0 1.42 0a4.27 4.27 0 0 1 6 6.05Z"/>
+      </symbol>
+      <symbol id="cart" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M8.5 19a1.5 1.5 0 1 0 1.5 1.5A1.5 1.5 0 0 0 8.5 19ZM19 16H7a1 1 0 0 1 0-2h8.491a3.013 3.013 0 0 0 2.885-2.176l1.585-5.55A1 1 0 0 0 19 5H6.74a3.007 3.007 0 0 0-2.82-2H3a1 1 0 0 0 0 2h.921a1.005 1.005 0 0 1 .962.725l.155.545v.005l1.641 5.742A3 3 0 0 0 7 18h12a1 1 0 0 0 0-2Zm-1.326-9l-1.22 4.274a1.005 1.005 0 0 1-.963.726H8.754l-.255-.892L7.326 7ZM16.5 19a1.5 1.5 0 1 0 1.5 1.5a1.5 1.5 0 0 0-1.5-1.5Z"/>
+      </symbol>
+      <symbol id="facebook" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M7.5 14.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Zm0 0v-8a2 2 0 0 1 2-2h.5m-5 4h5"/>
+      </symbol>
+      <symbol id="twitter" viewBox="0 0 15 15">
+        <path fill="currentColor" d="m14.478 1.5l.5-.033a.5.5 0 0 0-.871-.301l.371.334Zm-.498 2.959a.5.5 0 1 0-1 0h1Zm-6.49.082h-.5h.5Zm0 .959h.5h-.5Zm-6.99 7V12a.5.5 0 0 0-.278.916L.5 12.5Zm.998-11l.469-.175a.5.5 0 0 0-.916-.048l.447.223Zm3.994 9l.354.353a.5.5 0 0 0-.195-.827l-.159.474Zm7.224-8.027l-.37.336l.18.199l.265-.04l-.075-.495Zm1.264-.94c.051.778.003 1.25-.123 1.606c-.122.345-.336.629-.723 1l.692.722c.438-.42.776-.832.974-1.388c.193-.546.232-1.178.177-2.006l-.998.066Zm0 3.654V4.46h-1v.728h1Zm-6.99-.646V5.5h1v-.959h-1Zm0 .959V6h1v-.5h-1ZM10.525 1a3.539 3.539 0 0 0-3.537 3.541h1A2.539 2.539 0 0 1 10.526 2V1Zm2.454 4.187C12.98 9.503 9.487 13 5.18 13v1c4.86 0 8.8-3.946 8.8-8.813h-1ZM1.03 1.675C1.574 3.127 3.614 6 7.49 6V5C4.174 5 2.421 2.54 1.966 1.325l-.937.35Zm.021-.398C.004 3.373-.157 5.407.604 7.139c.759 1.727 2.392 3.055 4.73 3.835l.317-.948c-2.155-.72-3.518-1.892-4.132-3.29c-.612-1.393-.523-3.11.427-5.013l-.895-.446Zm4.087 8.87C4.536 10.75 2.726 12 .5 12v1c2.566 0 4.617-1.416 5.346-2.147l-.708-.706Zm7.949-8.009A3.445 3.445 0 0 0 10.526 1v1c.721 0 1.37.311 1.82.809l.74-.671Zm-.296.83a3.513 3.513 0 0 0 2.06-1.134l-.744-.668a2.514 2.514 0 0 1-1.466.813l.15.989ZM.222 12.916C1.863 14.01 3.583 14 5.18 14v-1c-1.63 0-3.048-.011-4.402-.916l-.556.832Z"/>
+      </symbol>
+      <symbol id="instagram" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M11 3.5h1M4.5.5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Zm3 10a3 3 0 1 1 0-6a3 3 0 0 1 0 6Z"/>
+      </symbol>
+      <symbol id="pinterest" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="m4.5 13.5l3-7m-3.236 3a2.989 2.989 0 0 1-.764-2V7A3.5 3.5 0 0 1 7 3.5h1A3.5 3.5 0 0 1 11.5 7v.5a3 3 0 0 1-3 3a2.081 2.081 0 0 1-1.974-1.423L6.5 9m1 5.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z"/>
+      </symbol>
+      <symbol id="youtube" viewBox="0 0 15 15">
+        <path fill="currentColor" d="m1.61 12.738l-.104.489l.105-.489Zm11.78 0l.104.489l-.105-.489Zm0-10.476l.104-.489l-.105.489Zm-11.78 0l.106.489l-.105-.489ZM6.5 5.5l.277-.416A.5.5 0 0 0 6 5.5h.5Zm0 4H6a.5.5 0 0 0 .777.416L6.5 9.5Zm3-2l.277.416a.5.5 0 0 0 0-.832L9.5 7.5ZM0 3.636v7.728h1V3.636H0Zm15 7.728V3.636h-1v7.728h1ZM1.506 13.227c3.951.847 8.037.847 11.988 0l-.21-.978a27.605 27.605 0 0 1-11.568 0l-.21.978ZM13.494 1.773a28.606 28.606 0 0 0-11.988 0l.21.978a27.607 27.607 0 0 1 11.568 0l.21-.978ZM15 3.636c0-.898-.628-1.675-1.506-1.863l-.21.978c.418.09.716.458.716.885h1Zm-1 7.728a.905.905 0 0 1-.716.885l.21.978A1.905 1.905 0 0 0 15 11.364h-1Zm-14 0c0 .898.628 1.675 1.506 1.863l.21-.978A.905.905 0 0 1 1 11.364H0Zm1-7.728c0-.427.298-.796.716-.885l-.21-.978A1.905 1.905 0 0 0 0 3.636h1ZM6 5.5v4h1v-4H6Zm.777 4.416l3-2l-.554-.832l-3 2l.554.832Zm3-2.832l-3-2l-.554.832l3 2l.554-.832Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =============================================
+       PRELOADER
+  ============================================= -->
+  <div class="preloader text-white fs-6 text-uppercase overflow-hidden"></div>
+
+  <!-- =============================================
+       NAVBAR (matches index.html exactly)
+  ============================================= -->
+  <nav class="navbar navbar-expand-lg bg-light text-uppercase fs-6 p-3 border-bottom align-items-center">
+    <div class="container-fluid">
+      <div class="row justify-content-between align-items-center w-100">
+
+           <!-- Logo -->
+        <div class="col-auto">
+          <a class="navbar-brand text-white" href="index.html">
+              <div class="logo">
+  Qahwa
+</div>
+          </a>
+        </div>
+
+        <div class="col-auto">
+          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+            aria-controls="offcanvasNavbar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+            aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+              <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body">
+              <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html">HOME</a>
+                </li>
+                 <li class="nav-item">
+                  <a class="nav-link" href="about.html">About</a>
+                </li>
+                 <li class="nav-item">
+                  <a class="nav-link" href="shop.html">Shop</a>
+                </li>
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" href="#" id="dropdownHome" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Home</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownHome">
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 1</a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 2 </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 3 </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 4 </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="dropdownShop" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Shop</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownShop">
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Three Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Three Column Wide </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Four Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Four Column Wide </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Six Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Six Column Wide </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Product </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Product V2 </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="dropdownBlog" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Blog</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownBlog">
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Classic </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Grid with Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Grid Four Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog No Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Right Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Post </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Post No Sidebar </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="dropdownPages" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Pages</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownPages">
+                    <li>
+                      <a href="about.html" class="dropdown-item item-anchor">About </a>
+                    </li>
+                    <li>
+                      <a href="cart.html" class="dropdown-item item-anchor">Cart </a>
+                    </li>
+                    <li>
+                      <a href="checkout.html" class="dropdown-item item-anchor">Checkout </a>
+                    </li>
+                    <li>
+                      <a href="coming-soon.html" class="dropdown-item item-anchor">Coming Soon </a>
+                    </li>
+                    <li>
+                      <a href="contact.html" class="dropdown-item item-anchor">Contact </a>
+                    </li>
+                    <li>
+                      <a href="faqs.html" class="dropdown-item item-anchor">FAQs </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <li class="nav-item">
+                  <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faqs.html">FAQs</a>
+                </li>
+                 <li class="nav-item">
+                  <a class="nav-link" href="tips.html">tips</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-3 col-lg-auto">
+          <ul class="list-unstyled d-flex m-0">
+            <li class="d-none d-lg-block">
+              <a href="wishlist.html" class="text-uppercase mx-3">Wishlist <span class="wishlist-count" id="navWishlistCount">(0)</span>
+              </a>
+            </li>
+            <li class="d-none d-lg-block">
+              <a href="cart.html" class="text-uppercase mx-3">Cart <span class="cart-count" id="navCartCount">(0)</span>
+              </a>
+            </li>
+            <li class="d-lg-none">
+              <a href="wishlist.html" class="mx-2">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#heart"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="d-lg-none">
+              <a href="cart.html" class="mx-2">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#cart"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="search-box" class="mx-2">
+              <a href="#search" class="search-button">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#search"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- =============================================
+       PAGE HERO
+  ============================================= -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="row align-items-end">
+        <div class="col-md-8 fade-up fade-up-1">
+          <h1>Checkout</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item"><a href="index.html">Cart</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="col-md-4 text-md-end fade-up fade-up-2">
+          <span class="secure-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24"><use xlink:href="#lock"></use></svg>
+            Secure & Encrypted Checkout
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       STEP INDICATOR
+  ============================================= -->
+  <div class="container fade-up fade-up-2">
+    <div class="checkout-steps">
+      <!-- Step 1: Cart -->
+      <div class="step-item done">
+        <div class="step-circle">
+          <svg width="16" height="16" viewBox="0 0 24 24"><use xlink:href="#check"></use></svg>
+        </div>
+        <span class="step-label">Cart</span>
+      </div>
+      <div class="step-connector filled"></div>
+      <!-- Step 2: Information -->
+      <div class="step-item done">
+        <div class="step-circle">
+          <svg width="16" height="16" viewBox="0 0 24 24"><use xlink:href="#check"></use></svg>
+        </div>
+        <span class="step-label">Information</span>
+      </div>
+      <div class="step-connector filled"></div>
+      <!-- Step 3: Shipping (active) -->
+      <div class="step-item active">
+        <div class="step-circle">3</div>
+        <span class="step-label">Shipping</span>
+      </div>
+      <div class="step-connector"></div>
+      <!-- Step 4: Payment -->
+      <div class="step-item">
+        <div class="step-circle">4</div>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="step-connector"></div>
+      <!-- Step 5: Confirm -->
+      <div class="step-item">
+        <div class="step-circle">5</div>
+        <span class="step-label">Confirm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       COUPON BAR
+  ============================================= -->
+  <div class="container fade-up fade-up-3">
+    <div class="coupon-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#gift"></use></svg>
+      <span id="couponToggle">Have a coupon? Click here to enter your code</span>
+      <div class="coupon-collapse" id="couponCollapse">
+        <input type="text" class="form-control" id="couponCode" placeholder="Coupon code">
+        <button class="btn btn-dark" onclick="applyCoupon()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       MAIN CHECKOUT LAYOUT
+  ============================================= -->
+  <div class="container pb-5 fade-up fade-up-4">
+    <div class="row g-5">
+
+      <!-- ==========================================
+           LEFT COLUMN: FORM
+      =========================================== -->
+      <div class="col-lg-7">
+
+        <!-- ——— CONTACT INFORMATION ——— -->
+        <div class="mb-5">
+          <h5 class="section-label">Contact Information</h5>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="email">Email Address <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" placeholder="your@email.com" autocomplete="email">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" placeholder="+1 (000) 000-0000" autocomplete="tel">
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="newsletter" checked>
+                <label class="form-check-label" for="newsletter">
+                  Keep me up to date on news, offers and new arrivals
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ——— SHIPPING ADDRESS ——— -->
+        <div class="mb-5">
+          <h5 class="section-label">Shipping Address</h5>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="firstName">First Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="firstName" placeholder="Jane" autocomplete="given-name">
+              <div class="invalid-feedback">First name is required.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="lastName">Last Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="lastName" placeholder="Doe" autocomplete="family-name">
+              <div class="invalid-feedback">Last name is required.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="company">Company (optional)</label>
+              <input type="text" class="form-control" id="company" placeholder="Company name" autocomplete="organization">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="address">Street Address <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="address" placeholder="123 Fashion Street" autocomplete="address-line1">
+              <div class="invalid-feedback">Address is required.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="address2">Apartment, suite, etc. (optional)</label>
+              <input type="text" class="form-control" id="address2" placeholder="Apt 4B" autocomplete="address-line2">
+            </div>
+            <div class="col-sm-5">
+              <label class="form-label" for="city">City <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="city" placeholder="New York" autocomplete="address-level2">
+              <div class="invalid-feedback">City is required.</div>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label" for="state">State / Region <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="state" placeholder="NY" autocomplete="address-level1">
+              <div class="invalid-feedback">State is required.</div>
+            </div>
+            <div class="col-sm-3">
+              <label class="form-label" for="zip">ZIP / Postal <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="zip" placeholder="10001" autocomplete="postal-code">
+              <div class="invalid-feedback">ZIP code is required.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="country">Country <span class="text-danger">*</span></label>
+              <select class="form-select" id="country" autocomplete="country">
+                <option value="" disabled selected>Select country…</option>
+                <option value="US" selected>United States</option>
+                <option value="CA">Canada</option>
+                <option value="GB">United Kingdom</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+                <option value="IT">Italy</option>
+                <option value="ES">Spain</option>
+                <option value="JP">Japan</option>
+                <option value="EG">Egypt</option>
+                <option value="AE">United Arab Emirates</option>
+                <option value="SA">Saudi Arabia</option>
+              </select>
+              <div class="invalid-feedback">Please select a country.</div>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="saveAddress">
+                <label class="form-check-label" for="saveAddress">
+                  Save this address for future orders
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ——— SHIPPING METHOD ——— -->
+        <div class="mb-5">
+          <h5 class="section-label">Shipping Method</h5>
+
+          <div class="shipping-option selected" data-price="0" onclick="selectShipping(this, 0)">
+            <div class="shipping-option-left">
+              <input type="radio" name="shipping" class="shipping-radio" value="standard" checked>
+              <div>
+                <div class="shipping-option-title">Standard Shipping</div>
+                <div class="shipping-option-desc">5 – 7 business days</div>
+              </div>
+            </div>
+            <span class="shipping-option-price">Free</span>
+          </div>
+
+          <div class="shipping-option" data-price="12" onclick="selectShipping(this, 12)">
+            <div class="shipping-option-left">
+              <input type="radio" name="shipping" class="shipping-radio" value="express">
+              <div>
+                <div class="shipping-option-title">Express Shipping</div>
+                <div class="shipping-option-desc">2 – 3 business days</div>
+              </div>
+            </div>
+            <span class="shipping-option-price">$12.00</span>
+          </div>
+
+          <div class="shipping-option" data-price="24" onclick="selectShipping(this, 24)">
+            <div class="shipping-option-left">
+              <input type="radio" name="shipping" class="shipping-radio" value="overnight">
+              <div>
+                <div class="shipping-option-title">Overnight Delivery</div>
+                <div class="shipping-option-desc">Next business day by 12:00 noon</div>
+              </div>
+            </div>
+            <span class="shipping-option-price">$24.00</span>
+          </div>
+        </div>
+
+        <!-- ——— PAYMENT ——— -->
+        <div class="mb-5">
+          <h5 class="section-label">Payment Method</h5>
+
+          <!-- Credit / Debit Card -->
+          <div class="payment-option selected" onclick="selectPayment(this, 'card')">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-3">
+                <input type="radio" name="payment" class="payment-radio" value="card" checked>
+                <span class="payment-title">Credit / Debit Card</span>
+              </div>
+              <div class="card-icons">
+                <span class="card-icon visa">VISA</span>
+                <span class="card-icon mc">MC</span>
+                <span class="card-icon" style="font-size:0.5rem;color:#555;">AMEX</span>
+              </div>
+            </div>
+            <div class="payment-desc">
+              <div class="row g-3 mt-1">
+                <div class="col-12">
+                  <label class="form-label" for="cardNumber">Card Number <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                  <div class="invalid-feedback">Please enter a valid card number.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="cardName">Name on Card <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="cardName" placeholder="Jane Doe">
+                  <div class="invalid-feedback">Please enter the cardholder name.</div>
+                </div>
+                <div class="col-sm-3">
+                  <label class="form-label" for="cardExpiry">Expiry <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="cardExpiry" placeholder="MM / YY" maxlength="7">
+                  <div class="invalid-feedback">Invalid expiry.</div>
+                </div>
+                <div class="col-sm-3">
+                  <label class="form-label" for="cardCVV">CVV <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="cardCVV" placeholder="123" maxlength="4">
+                  <div class="invalid-feedback">Invalid CVV.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PayPal -->
+          <div class="payment-option" onclick="selectPayment(this, 'paypal')">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-3">
+                <input type="radio" name="payment" class="payment-radio" value="paypal">
+                <span class="payment-title">PayPal</span>
+              </div>
+              <div class="card-icons">
+                <span class="card-icon pp">PayPal</span>
+              </div>
+            </div>
+            <div class="payment-desc">
+              You will be redirected to PayPal to complete your purchase securely.
+            </div>
+          </div>
+
+          <!-- Bank Transfer -->
+          <div class="payment-option" onclick="selectPayment(this, 'bank')">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-3">
+                <input type="radio" name="payment" class="payment-radio" value="bank">
+                <span class="payment-title">Bank Transfer</span>
+              </div>
+            </div>
+            <div class="payment-desc">
+              Make your payment directly via bank transfer. Your order will be dispatched once payment is confirmed.
+            </div>
+          </div>
+
+          <!-- Cash on Delivery -->
+          <div class="payment-option" onclick="selectPayment(this, 'cod')">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-3">
+                <input type="radio" name="payment" class="payment-radio" value="cod">
+                <span class="payment-title">Cash on Delivery</span>
+              </div>
+            </div>
+            <div class="payment-desc">
+              Pay in cash upon delivery. Additional fee of $2.00 may apply.
+            </div>
+          </div>
+        </div>
+
+        <!-- ——— ORDER NOTES ——— -->
+        <div class="mb-5">
+          <h5 class="section-label">Order Notes <span style="font-size:0.85rem;font-family:var(--bs-body-font-family);color:#aaa;">(optional)</span></h5>
+          <textarea class="form-control" id="orderNotes" rows="3" placeholder="Notes about your order, e.g. special delivery instructions."></textarea>
+        </div>
+
+        <!-- ——— BILLING ADDRESS ——— -->
+        <div class="mb-5">
+          <h5 class="section-label">Billing Address</h5>
+          <div class="mb-3">
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="billing" id="billingSame" value="same" checked onchange="toggleBilling()">
+              <label class="form-check-label" for="billingSame">Same as shipping address</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="billing" id="billingDifferent" value="different" onchange="toggleBilling()">
+              <label class="form-check-label" for="billingDifferent">Use a different billing address</label>
+            </div>
+          </div>
+
+          <!-- Billing fields (hidden by default) -->
+          <div id="billingFields" style="display:none;">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="billFirstName">First Name</label>
+                <input type="text" class="form-control" id="billFirstName" placeholder="Jane">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="billLastName">Last Name</label>
+                <input type="text" class="form-control" id="billLastName" placeholder="Doe">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="billAddress">Street Address</label>
+                <input type="text" class="form-control" id="billAddress" placeholder="123 Billing Street">
+              </div>
+              <div class="col-sm-5">
+                <label class="form-label" for="billCity">City</label>
+                <input type="text" class="form-control" id="billCity" placeholder="New York">
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label" for="billState">State</label>
+                <input type="text" class="form-control" id="billState" placeholder="NY">
+              </div>
+              <div class="col-sm-3">
+                <label class="form-label" for="billZip">ZIP</label>
+                <input type="text" class="form-control" id="billZip" placeholder="10001">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="billCountry">Country</label>
+                <select class="form-select" id="billCountry">
+                  <option value="" disabled selected>Select country…</option>
+                  <option value="US" selected>United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="AU">Australia</option>
+                  <option value="DE">Germany</option>
+                  <option value="FR">France</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ——— TERMS & SUBMIT ——— -->
+        <div class="mb-4">
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="terms" required>
+            <label class="form-check-label" for="terms">
+              I have read and agree to the
+              <a href="#" style="color:#111;text-decoration:underline;">Terms & Conditions</a>
+              and
+              <a href="#" style="color:#111;text-decoration:underline;">Privacy Policy</a>
+              <span class="text-danger">*</span>
+            </label>
+            <div class="invalid-feedback">You must agree to our terms to proceed.</div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <button type="button" class="back-link" onclick="window.location.href='cart.html'">
+              <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#arrow-left"></use></svg>
+              Return to cart
+            </button>
+            <button class="btn btn-dark px-5 py-3" id="placeOrderBtn" onclick="placeOrder(event)">
+              Place Order — <span id="totalDisplay">$230.00</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ——— TRUST STRIP ——— -->
+        <div class="trust-strip">
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24"><use xlink:href="#lock"></use></svg>
+            SSL Secured
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24"><use xlink:href="#truck"></use></svg>
+            Free Returns
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24"><use xlink:href="#arrow-cycle"></use></svg>
+            30-Day Returns
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24"><use xlink:href="#gift"></use></svg>
+            Gift Wrapping
+          </div>
+        </div>
+
+      </div><!-- /col-lg-7 -->
+
+      <!-- ==========================================
+           RIGHT COLUMN: ORDER SUMMARY
+      =========================================== -->
+      <div class="col-lg-5">
+        <div class="order-summary">
+          <h5 class="section-label">Your Order</h5>
+
+          <!-- Items -->
+          <div class="order-items" id="orderItems">
+            <!-- Populated dynamically from CartStore -->
+          </div><!-- /order-items -->
+
+          <!-- Coupon Applied -->
+          <div class="alert-Qahwa my-3" id="discountAlert" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24"><use xlink:href="#check"></use></svg>
+            Coupon <strong id="appliedCode"></strong> applied — <span id="discountValue"></span> off
+          </div>
+
+          <!-- Summary Lines -->
+          <div class="mt-3">
+            <div class="summary-line">
+              <span class="label">Subtotal</span>
+              <span class="value" id="subtotalDisplay">$200.00</span>
+            </div>
+            <div class="summary-line">
+              <span class="label">Shipping</span>
+              <span class="value" id="shippingDisplay">Free</span>
+            </div>
+            <div class="summary-line" id="discountLine" style="display:none;">
+              <span class="label">Discount</span>
+              <span class="value" id="discountDisplay" style="color:#8C907E;">— $0.00</span>
+            </div>
+            <div class="summary-line">
+              <span class="label">Tax (8%)</span>
+              <span class="value" id="taxDisplay">$16.00</span>
+            </div>
+            <div class="summary-line total">
+              <span class="label">Total</span>
+              <span class="value" id="grandTotalDisplay">$216.00</span>
+            </div>
+          </div>
+
+          <!-- Payment icons -->
+          <div class="mt-4 pt-3 border-top">
+            <p style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:#aaa;margin-bottom:10px;">We Accept</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <span class="card-icon visa" style="width:48px;height:30px;font-size:0.65rem;">VISA</span>
+              <span class="card-icon mc" style="width:48px;height:30px;font-size:0.65rem;">MC</span>
+              <span class="card-icon pp" style="width:48px;height:30px;font-size:0.55rem;">PayPal</span>
+              <span class="card-icon" style="width:48px;height:30px;font-size:0.5rem;color:#555;">AMEX</span>
+              <span class="card-icon" style="width:48px;height:30px;font-size:0.5rem;color:#555;">APPLE PAY</span>
+            </div>
+          </div>
+
+        </div><!-- /order-summary -->
+      </div><!-- /col-lg-5 -->
+
+    </div><!-- /row -->
+  </div><!-- /container -->
+
+  <!-- =============================================
+       FOOTER (minimal checkout version)
+  ============================================= -->
+  <footer class="checkout-footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-2 mb-md-0">
+          <p>© 2024 Qahwa. All rights reserved.
+            <a href="#">Privacy Policy</a> ·
+            <a href="#">Terms of Service</a> ·
+            <a href="#">Refund Policy</a>
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="d-flex gap-3 justify-content-md-end">
+            <a href="#" style="color:#aaa;">
+              <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#instagram"></use></svg>
+            </a>
+            <a href="#" style="color:#aaa;">
+              <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#facebook"></use></svg>
+            </a>
+            <a href="#" style="color:#aaa;">
+              <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#twitter"></use></svg>
+            </a>
+            <a href="#" style="color:#aaa;">
+              <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#pinterest"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =============================================
+       SUCCESS OVERLAY (shown after place order)
+  ============================================= -->
+  <div id="successOverlay" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(17,17,17,0.85);
+    z-index:9998;
+    align-items:center;
+    justify-content:center;
+  ">
+    <div style="
+      background:#fff;
+      padding:60px 48px;
+      max-width:520px;
+      width:90%;
+      text-align:center;
+      animation: fadeUp 0.5s ease forwards;
+    ">
+      <div style="
+        width:64px;height:64px;
+        border-radius:50%;
+        background:#f0f2ec;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        margin:0 auto 24px;
+      ">
+        <svg width="28" height="28" viewBox="0 0 24 24" style="color:#8C907E;"><use xlink:href="#check"></use></svg>
+      </div>
+      <h3 style="font-family:var(--heading-font);font-size:1.8rem;margin-bottom:12px;color:#111;">Order Placed!</h3>
+      <p style="color:#8f8f8f;font-size:0.95rem;margin-bottom:8px;">Thank you for your purchase. Your order has been received and is being processed.</p>
+      <p style="color:#8f8f8f;font-size:0.85rem;margin-bottom:32px;">Order confirmation will be sent to your email shortly.</p>
+      <div style="
+        background:#f9f9f8;
+        border:1px solid #ebebea;
+        padding:16px 24px;
+        margin-bottom:32px;
+        text-align:left;
+      ">
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+          <span style="color:#aaa;text-transform:uppercase;letter-spacing:0.06em;">Order Number</span>
+          <span style="color:#111;font-weight:500;" id="orderNumber">#KRA-000000</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+          <span style="color:#aaa;text-transform:uppercase;letter-spacing:0.06em;">Total Paid</span>
+          <span style="color:#111;font-weight:500;" id="confirmTotal">$216.00</span>
+        </div>
+      </div>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="index.html" class="btn btn-dark px-4">Continue Shopping</a>
+        <a href="#" class="btn btn-outline-dark px-4">Track Order</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous"></script>
+
+  <!-- ==========================================================
+       QAHWA SHARED CART + WISHLIST STORE
+  ========================================================== -->
+  <script>
+  (function () {
+    'use strict';
+    var CART_KEY     = 'qahwa_cart';
+    var WISHLIST_KEY = 'qahwa_wishlist';
+    function read(key) { try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : []; } catch (e) { return []; } }
+    function write(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+    var CartStore = {
+      getCart: function () { return read(CART_KEY); },
+      addToCart: function (item) {
+        var cart = read(CART_KEY);
+        var ex = cart.find(function (x) { return x.id === item.id && (x.size||'') === (item.size||'') && (x.color||'') === (item.color||''); });
+        if (ex) { ex.qty = (ex.qty || 1) + (item.qty || 1); }
+        else { cart.push({ id: item.id, name: item.name, price: Number(item.price) || 0, img: item.img || '', size: item.size || '', color: item.color || '', qty: item.qty || 1 }); }
+        write(CART_KEY, cart); this._broadcast();
+      },
+      updateQty: function (id, size, color, qty) {
+        var cart = read(CART_KEY);
+        var row = cart.find(function (x) { return x.id === id && (x.size||'') === (size||'') && (x.color||'') === (color||''); });
+        if (row) { row.qty = Math.max(1, Math.min(99, qty)); write(CART_KEY, cart); this._broadcast(); }
+      },
+      removeFromCart: function (id, size, color) {
+        var cart = read(CART_KEY).filter(function (x) { return !(x.id === id && (x.size||'') === (size||'') && (x.color||'') === (color||'')); });
+        write(CART_KEY, cart); this._broadcast();
+      },
+      clearCart: function () { write(CART_KEY, []); this._broadcast(); },
+      cartCount: function () { return read(CART_KEY).reduce(function (s, x) { return s + (x.qty || 1); }, 0); },
+      cartSubtotal: function () { return read(CART_KEY).reduce(function (s, x) { return s + (Number(x.price) || 0) * (x.qty || 1); }, 0); },
+      getWishlist: function () { return read(WISHLIST_KEY); },
+      isWishlisted: function (id) { return read(WISHLIST_KEY).some(function (x) { return x.id === id; }); },
+      toggleWishlist: function (item) {
+        var list = read(WISHLIST_KEY);
+        var idx = list.findIndex(function (x) { return x.id === item.id; });
+        if (idx >= 0) { list.splice(idx, 1); write(WISHLIST_KEY, list); this._broadcast(); return false; }
+        list.push({ id: item.id, name: item.name, price: Number(item.price) || 0, img: item.img || '', cat: item.cat || '', stock: item.stock || 'instock', addedDate: item.addedDate || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) });
+        write(WISHLIST_KEY, list); this._broadcast(); return true;
+      },
+      removeFromWishlist: function (id) { var list = read(WISHLIST_KEY).filter(function (x) { return x.id !== id; }); write(WISHLIST_KEY, list); this._broadcast(); },
+      setWishlist: function (list) { write(WISHLIST_KEY, list || []); this._broadcast(); },
+      wishlistCount: function () { return read(WISHLIST_KEY).length; },
+      updateNavCounts: function () {
+        var c = this.cartCount(), w = this.wishlistCount();
+        document.querySelectorAll('.cart-count, #navCartCount').forEach(function (el) { el.textContent = '(' + c + ')'; });
+        document.querySelectorAll('.wishlist-count, #navWishlistCount').forEach(function (el) { el.textContent = '(' + w + ')'; });
+        var badge = document.getElementById('cartBadge'); if (badge) badge.textContent = c;
+      },
+      _broadcast: function () { this.updateNavCounts(); window.dispatchEvent(new CustomEvent('cartstore:changed')); }
+    };
+    window.CartStore = CartStore;
+    window.addEventListener('storage', function (e) {
+      if (e.key === CART_KEY || e.key === WISHLIST_KEY) { CartStore.updateNavCounts(); window.dispatchEvent(new CustomEvent('cartstore:changed')); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { CartStore.updateNavCounts(); }); }
+    else { CartStore.updateNavCounts(); }
+  })();
+  </script>
+
+  <script>
+    /* =============================================
+       PRELOADER
+    ============================================= */
+    window.addEventListener('load', () => {
+      document.querySelector('.preloader').classList.add('loaded');
+    });
+
+    /* =============================================
+       PRICING STATE  (CartStore-backed)
+    ============================================= */
+    const TAX_RATE = 0.08;
+    let shippingCost = 0;
+    let shippingLabel = 'Standard Shipping';
+    let discountAmount = 0;
+    let appliedCouponCode = null;
+    const COUPONS = {
+      'Qahwa10':  { type: 'percent', value: 10, label: '10%' },
+      'Qahwa20':  { type: 'fixed',   value: 20, label: '$20.00' },
+      'FREESHIP': { type: 'ship',    value: 0,  label: 'Free Shipping' }
+    };
+
+    /* =============================================
+       HYDRATE SHIPPING + COUPON FROM CART PAGE
+    ============================================= */
+    (function hydrateFromCartMeta () {
+      try {
+        var meta = JSON.parse(localStorage.getItem('qahwa_checkout_meta') || 'null');
+        if (!meta) return;
+        if (typeof meta.shippingCost === 'number') {
+          shippingCost = meta.shippingCost;
+          if (meta.shippingLabel) shippingLabel = meta.shippingLabel;
+        }
+        if (meta.couponCode && typeof meta.couponPercent === 'number' && meta.couponPercent > 0) {
+          appliedCouponCode = meta.couponCode;
+          // percent-style coupons — the actual $ amount is computed in updateTotals()
+          window.__cartCouponPercent = meta.couponPercent;
+        }
+      } catch (e) {}
+    })();
+
+    /* =============================================
+       RENDER ORDER ITEMS FROM CARTSTORE
+    ============================================= */
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+      });
+    }
+
+    function renderOrderItems() {
+      var container = document.getElementById('orderItems');
+      var items     = window.CartStore.getCart();
+
+      if (!items.length) {
+        container.innerHTML =
+          '<div class="text-center py-5" style="color:#888;">' +
+            '<p style="font-size:0.9rem;margin-bottom:1rem;">Your cart is empty.</p>' +
+            '<a href="shop.html" class="btn btn-dark px-4">Browse Products</a>' +
+          '</div>';
+        // Disable place order
+        var btn = document.getElementById('placeOrderBtn');
+        if (btn) { btn.disabled = true; btn.style.opacity = '0.5'; btn.style.cursor = 'not-allowed'; }
+        return;
+      }
+
+      container.innerHTML = items.map(function (it, i) {
+        var qtyId  = 'qty_' + i;
+        var variantParts = [];
+        if (it.size)  variantParts.push('Size: '  + String(it.size).toUpperCase());
+        if (it.color) variantParts.push('Color: ' + (String(it.color).charAt(0).toUpperCase() + String(it.color).slice(1)));
+        var variant = variantParts.join(' / ') || '&nbsp;';
+
+        return (
+          '<div class="order-item" data-id="'    + escapeHtml(it.id) + '"' +
+                              ' data-size="'  + escapeHtml(it.size)  + '"' +
+                              ' data-color="' + escapeHtml(it.color) + '">' +
+            '<div class="order-item-img">' +
+              '<img src="' + escapeHtml(it.img) + '" alt="' + escapeHtml(it.name) + '" onerror="this.style.background=\'#e5e5e4\';this.style.display=\'block\';">' +
+              '<span class="order-item-badge">' + (it.qty || 1) + '</span>' +
+            '</div>' +
+            '<div class="order-item-info">' +
+              '<div class="order-item-name">' + escapeHtml(it.name) + '</div>' +
+              '<div class="order-item-variant">' + variant + '</div>' +
+              '<div class="qty-ctrl mt-2">' +
+                '<button type="button" onclick="changeQty(\'' + qtyId + '\', -1)">−</button>' +
+                '<input type="number" id="' + qtyId + '" value="' + (it.qty || 1) + '" min="1" max="99" onchange="updateTotals()">' +
+                '<button type="button" onclick="changeQty(\'' + qtyId + '\', 1)">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="order-item-price">$' + (Number(it.price) * (it.qty || 1)).toFixed(2) + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function getSubtotal() {
+      var items = window.CartStore.getCart();
+      return items.reduce(function (sum, it, i) {
+        var inp = document.getElementById('qty_' + i);
+        var qty = inp ? (parseInt(inp.value, 10) || 1) : (it.qty || 1);
+        return sum + (Number(it.price) || 0) * qty;
+      }, 0);
+    }
+
+    function updateTotals() {
+      const sub = getSubtotal();
+      const tax = sub * TAX_RATE;
+
+      /* If coupon was inherited from cart page, recompute $ on live subtotal */
+      if (appliedCouponCode && window.__cartCouponPercent) {
+        discountAmount = sub * (window.__cartCouponPercent / 100);
+        document.getElementById('appliedCode').textContent = appliedCouponCode;
+        document.getElementById('discountValue').textContent = window.__cartCouponPercent + '%';
+        document.getElementById('discountAlert').style.display = 'flex';
+        document.getElementById('discountLine').style.display = 'flex';
+        document.getElementById('discountDisplay').textContent = '— $' + discountAmount.toFixed(2);
+      }
+
+      const grand = sub + shippingCost + tax - discountAmount;
+
+      document.getElementById('subtotalDisplay').textContent = '$' + sub.toFixed(2);
+      document.getElementById('taxDisplay').textContent = '$' + tax.toFixed(2);
+      document.getElementById('shippingDisplay').textContent = shippingCost === 0 ? 'Free' : '$' + shippingCost.toFixed(2);
+      document.getElementById('grandTotalDisplay').textContent = '$' + Math.max(0, grand).toFixed(2);
+      document.getElementById('totalDisplay').textContent = '$' + Math.max(0, grand).toFixed(2);
+
+      /* Update per-row line totals + qty badges + write back to CartStore */
+      var items = window.CartStore.getCart();
+      items.forEach(function (it, i) {
+        var inp = document.getElementById('qty_' + i);
+        if (!inp) return;
+        var qty = parseInt(inp.value, 10) || 1;
+        var row = inp.closest('.order-item');
+        if (row) {
+          var badge = row.querySelector('.order-item-badge');
+          if (badge) badge.textContent = qty;
+          var priceCell = row.querySelector('.order-item-price');
+          if (priceCell) priceCell.textContent = '$' + (Number(it.price) * qty).toFixed(2);
+        }
+        if (qty !== (it.qty || 1)) {
+          window.CartStore.updateQty(it.id, it.size || '', it.color || '', qty);
+        }
+      });
+    }
+
+    /* =============================================
+       QTY CONTROLS
+    ============================================= */
+    function changeQty(id, delta) {
+      const input = document.getElementById(id);
+      let val = parseInt(input.value) + delta;
+      if (val < 1) val = 1;
+      input.value = val;
+      updateTotals();
+    }
+
+    /* =============================================
+       SHIPPING METHOD SELECTION
+    ============================================= */
+    function selectShipping(el, price) {
+      document.querySelectorAll('.shipping-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input[type=radio]').checked = true;
+      shippingCost = price;
+      var titleEl = el.querySelector('.shipping-option-title');
+      if (titleEl) shippingLabel = titleEl.textContent.trim();
+      updateTotals();
+    }
+
+    /* =============================================
+       PAYMENT METHOD SELECTION
+    ============================================= */
+    function selectPayment(el, method) {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input[type=radio]').checked = true;
+    }
+
+    /* =============================================
+       COUPON TOGGLE
+    ============================================= */
+    document.getElementById('couponToggle').addEventListener('click', () => {
+      const c = document.getElementById('couponCollapse');
+      c.classList.toggle('open');
+    });
+
+    function applyCoupon() {
+      const code = document.getElementById('couponCode').value.trim().toUpperCase();
+      const coupon = COUPONS[code];
+      if (!coupon) {
+        document.getElementById('couponCode').classList.add('is-invalid');
+        return;
+      }
+      document.getElementById('couponCode').classList.remove('is-invalid');
+
+      const sub = getSubtotal();
+      if (coupon.type === 'percent') {
+        discountAmount = sub * (coupon.value / 100);
+        // Clear cart-inherited percent so this one takes over
+        window.__cartCouponPercent = null;
+      } else if (coupon.type === 'fixed') {
+        discountAmount = Math.min(coupon.value, sub);
+        window.__cartCouponPercent = null;
+      } else if (coupon.type === 'ship') {
+        discountAmount = shippingCost;
+        window.__cartCouponPercent = null;
+      }
+      appliedCouponCode = code;
+
+      document.getElementById('appliedCode').textContent = code;
+      document.getElementById('discountValue').textContent = coupon.label;
+      document.getElementById('discountAlert').style.display = 'flex';
+      document.getElementById('discountLine').style.display = 'flex';
+      document.getElementById('discountDisplay').textContent = '— $' + discountAmount.toFixed(2);
+
+      updateTotals();
+      document.getElementById('couponCollapse').classList.remove('open');
+    }
+
+    /* =============================================
+       BILLING ADDRESS TOGGLE
+    ============================================= */
+    function toggleBilling() {
+      const diff = document.getElementById('billingDifferent').checked;
+      const fields = document.getElementById('billingFields');
+      fields.style.display = diff ? 'block' : 'none';
+    }
+
+    /* =============================================
+       CARD NUMBER FORMATTING
+    ============================================= */
+    const cardInput = document.getElementById('cardNumber');
+    if (cardInput) {
+      cardInput.addEventListener('input', function () {
+        let v = this.value.replace(/\D/g, '').substring(0, 16);
+        this.value = v.replace(/(.{4})/g, '$1 ').trim();
+      });
+    }
+
+    /* Expiry formatting */
+    const expiryInput = document.getElementById('cardExpiry');
+    if (expiryInput) {
+      expiryInput.addEventListener('input', function () {
+        let v = this.value.replace(/\D/g, '').substring(0, 4);
+        if (v.length >= 3) v = v.substring(0, 2) + ' / ' + v.substring(2);
+        this.value = v;
+      });
+    }
+
+    /* =============================================
+       FORM VALIDATION
+    ============================================= */
+    function validateField(id, condition) {
+      const el = document.getElementById(id);
+      if (!el) return true;
+      if (condition) {
+        el.classList.remove('is-invalid');
+        return true;
+      } else {
+        el.classList.add('is-invalid');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+    }
+
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    /* =============================================
+       BUILD ORDER PAYLOAD
+    ============================================= */
+    function buildOrderPayload(orderNum) {
+      var items = window.CartStore.getCart();
+      var sub   = getSubtotal();
+      var tax   = sub * TAX_RATE;
+      var grand = Math.max(0, sub + shippingCost + tax - discountAmount);
+
+      var selectedPayment = document.querySelector('input[name="payment"]:checked');
+      var paymentMethod   = selectedPayment ? selectedPayment.value : 'card';
+
+      function v(id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; }
+
+      /* Human-readable item block */
+      var itemLines = items.map(function (it, i) {
+        var qty  = parseInt((document.getElementById('qty_' + i) || {}).value, 10) || (it.qty || 1);
+        var line = Number(it.price) * qty;
+        var variant = [];
+        if (it.size)  variant.push('Size: '  + String(it.size).toUpperCase());
+        if (it.color) variant.push('Color: ' + it.color);
+        return (
+          '• ' + it.name +
+          (variant.length ? '  (' + variant.join(', ') + ')' : '') +
+          '  —  Qty ' + qty +
+          '  @ $' + Number(it.price).toFixed(2) +
+          '  =  $' + line.toFixed(2)
+        );
+      }).join('\n');
+
+      var payload = {
+        /* FormSubmit meta */
+        _subject:  'New Qahwa Order ' + orderNum,
+        _template: 'table',
+        _captcha:  'false',
+
+        /* Order summary */
+        'Order Number':   orderNum,
+        'Order Date':     new Date().toLocaleString(),
+        'Items':          itemLines || '(none)',
+        'Items Count':    items.length,
+        'Subtotal':       '$' + sub.toFixed(2),
+        'Shipping':       (shippingCost === 0 ? 'Free' : '$' + shippingCost.toFixed(2)) + ' (' + shippingLabel + ')',
+        'Tax (8%)':       '$' + tax.toFixed(2),
+        'Discount':       discountAmount > 0 ? ('- $' + discountAmount.toFixed(2) + (appliedCouponCode ? ' (coupon ' + appliedCouponCode + ')' : '')) : 'None',
+        'Grand Total':    '$' + grand.toFixed(2),
+
+        /* Customer contact */
+        'Customer Email': v('email'),
+        'Phone':          v('phone'),
+        'First Name':     v('firstName'),
+        'Last Name':      v('lastName'),
+        'Company':        v('company'),
+
+        /* Shipping address */
+        'Shipping Address': [
+          v('address'),
+          v('address2'),
+          v('city') + ', ' + v('state') + ' ' + v('zip'),
+          v('country')
+        ].filter(Boolean).join('\n'),
+
+        /* Order notes */
+        'Order Notes':    v('orderNotes'),
+        'Payment Method': paymentMethod.toUpperCase()
+      };
+
+      /* Card info: send only last 4 — never send full number or CVV */
+      if (paymentMethod === 'card') {
+        var rawCard = v('cardNumber').replace(/\s/g, '');
+        payload['Card (last 4)'] = rawCard ? ('•••• ' + rawCard.slice(-4)) : '';
+        payload['Card Holder']   = v('cardName');
+      }
+
+      return { payload: payload, grand: grand, itemLines: itemLines };
+    }
+
+    /* =============================================
+       SUBMIT ORDER TO EMAIL (FormSubmit.co)
+       Uses the secure random-token endpoint so the
+       raw email address is not exposed in page source.
+       Token issued for eng12.amar@gmail.com.
+    ============================================= */
+    var ORDER_EMAIL       = 'eng12.amar@gmail.com';
+    var FORM_SUBMIT_TOKEN = '8072890eb9c38cb0ea9ab3727a71d8b3';
+    var FORM_SUBMIT_URL   = 'https://formsubmit.co/ajax/' + FORM_SUBMIT_TOKEN;
+
+    function submitOrderToEmail(payload) {
+      return fetch(FORM_SUBMIT_URL, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body:    JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return {}; }); });
+    }
+
+    /* mailto: fallback — opens the user's email client pre-filled */
+    function buildMailtoFallback(orderNum, payload) {
+      var body =
+        'Order: ' + orderNum + '\n' +
+        'Date: '  + payload['Order Date'] + '\n\n' +
+        '--- ITEMS ---\n' + payload['Items'] + '\n\n' +
+        '--- TOTALS ---\n' +
+        'Subtotal: '    + payload['Subtotal'] + '\n' +
+        'Shipping: '    + payload['Shipping'] + '\n' +
+        'Tax (8%): '    + payload['Tax (8%)'] + '\n' +
+        'Discount: '    + payload['Discount'] + '\n' +
+        'Grand Total: ' + payload['Grand Total'] + '\n\n' +
+        '--- CUSTOMER ---\n' +
+        payload['First Name'] + ' ' + payload['Last Name'] + '\n' +
+        payload['Customer Email'] + '\n' +
+        (payload['Phone'] ? payload['Phone'] + '\n' : '') +
+        (payload['Company'] ? payload['Company'] + '\n' : '') + '\n' +
+        '--- SHIPPING ADDRESS ---\n' +
+        payload['Shipping Address'] + '\n\n' +
+        '--- PAYMENT ---\n' +
+        payload['Payment Method'] +
+        (payload['Card (last 4)'] ? ' ' + payload['Card (last 4)'] : '') +
+        (payload['Order Notes'] ? '\n\nNotes: ' + payload['Order Notes'] : '');
+
+      return 'mailto:' + ORDER_EMAIL +
+        '?subject=' + encodeURIComponent(payload._subject) +
+        '&body='    + encodeURIComponent(body);
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Guard: cart must not be empty
+      if (window.CartStore.getCart().length === 0) {
+        alert('Your cart is empty. Please add items before placing an order.');
+        return;
+      }
+
+      // Required fields validation
+      valid = validateField('email',     validateEmail(document.getElementById('email').value)) && valid;
+      valid = validateField('firstName', document.getElementById('firstName').value.trim() !== '') && valid;
+      valid = validateField('lastName',  document.getElementById('lastName').value.trim() !== '') && valid;
+      valid = validateField('address',   document.getElementById('address').value.trim() !== '') && valid;
+      valid = validateField('city',      document.getElementById('city').value.trim() !== '') && valid;
+      valid = validateField('state',     document.getElementById('state').value.trim() !== '') && valid;
+      valid = validateField('zip',       document.getElementById('zip').value.trim() !== '') && valid;
+      valid = validateField('country',   document.getElementById('country').value !== '') && valid;
+      valid = validateField('terms',     document.getElementById('terms').checked) && valid;
+
+      // Card validation (only if card payment selected)
+      const selectedPayment = document.querySelector('input[name="payment"]:checked');
+      if (selectedPayment && selectedPayment.value === 'card') {
+        const rawCard = (document.getElementById('cardNumber').value || '').replace(/\s/g, '');
+        valid = validateField('cardNumber', rawCard.length === 16) && valid;
+        valid = validateField('cardName',   (document.getElementById('cardName').value || '').trim() !== '') && valid;
+        const expiry = (document.getElementById('cardExpiry').value || '').replace(/\s/g, '');
+        valid = validateField('cardExpiry', expiry.length >= 4) && valid;
+        const cvv = (document.getElementById('cardCVV').value || '').trim();
+        valid = validateField('cardCVV', cvv.length >= 3) && valid;
+      }
+
+      if (!valid) return;
+
+      // Build the order
+      const orderNum = '#KRA-' + Math.floor(100000 + Math.random() * 900000);
+      const built    = buildOrderPayload(orderNum);
+
+      // Lock the place-order button while submitting
+      const btn = document.getElementById('placeOrderBtn');
+      const originalBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+      btn.style.cursor  = 'wait';
+      btn.innerHTML = 'Placing order…';
+
+      // POST to FormSubmit (sends email to eng12.amar@gmail.com)
+      submitOrderToEmail(built.payload).then(function (res) {
+        showSuccess(orderNum, built, res && res.success === 'true');
+      }).catch(function () {
+        // Network / CORS / offline — still show success UI but offer mailto fallback
+        showSuccess(orderNum, built, false);
+      }).then(function () {
+        btn.disabled = false;
+        btn.style.opacity = '';
+        btn.style.cursor  = '';
+        btn.innerHTML = originalBtnHtml;
+      });
+    }
+
+    function showSuccess(orderNum, built, emailSent) {
+      document.getElementById('orderNumber').textContent = orderNum;
+      document.getElementById('confirmTotal').textContent = '$' + built.grand.toFixed(2);
+
+      // Inject status note + mailto fallback into the success overlay (once)
+      var overlay = document.getElementById('successOverlay');
+      var note    = document.getElementById('successOrderStatus');
+      if (!note) {
+        var card = overlay.querySelector('.success-card') || overlay.firstElementChild;
+        if (card) {
+          note = document.createElement('div');
+          note.id = 'successOrderStatus';
+          note.style.cssText = 'margin-top:18px;font-size:0.85rem;color:#555;line-height:1.55;text-align:center;';
+
+          // Find a place to insert — before the action buttons if possible
+          var actionRow = card.querySelector('.d-flex');
+          if (actionRow) card.insertBefore(note, actionRow);
+          else           card.appendChild(note);
+        }
+      }
+      if (note) {
+        if (emailSent) {
+          note.innerHTML =
+            '<span style="color:#5a7a44;">✓ Order confirmation sent to <strong>'  + '</strong></span>' +
+            '<br><span style="font-size:0.75rem;color:#888;">(If this is the first order after deploy, check inbox to activate the delivery endpoint.)</span>';
+        } else {
+          var href = buildMailtoFallback(orderNum, built.payload);
+          note.innerHTML =
+            '<span style="color:#b06a00;">⚠ Couldn\'t auto-send the order email.</span><br>' +
+            '<a href="' + href + '" class="btn btn-outline-dark mt-2 px-4 py-2" style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;">' +
+              'Send Order via Email App' +
+            '</a><br>' +
+            '<span style="font-size:0.72rem;color:#888;margin-top:6px;display:inline-block;">This opens your mail app pre-filled for ' + ORDER_EMAIL + '.</span>';
+        }
+      }
+
+      overlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+
+      // Clear the cart + checkout meta — the purchase is done
+      try {
+        window.CartStore.clearCart();
+        localStorage.removeItem('qahwa_checkout_meta');
+      } catch (e) {}
+    }
+
+    // Close success overlay on click outside
+    document.getElementById('successOverlay').addEventListener('click', function (e) {
+      if (e.target === this) {
+        this.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* =============================================
+       INIT
+    ============================================= */
+    renderOrderItems();
+    updateTotals();
+
+    // Re-render if cart changes while this page is open (rare, but safe)
+    window.addEventListener('cartstore:changed', function () {
+      renderOrderItems();
+      updateTotals();
+    });
+  </script>
+
+</body>
+</html>

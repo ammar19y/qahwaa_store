@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+
+<head>
+  <title>About Us - Qahwa | قهوة</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="Qahwa">
+  <meta name="keywords" content="ecommerce,fashion,streetwear,egypt,قهوة">
+  <meta name="description" content="About Qahwa - Egyptian Streetwear">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+  <link rel="stylesheet" type="text/css" href="css/vendor.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Marcellus&family=Cairo:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       QAHWA ABOUT PAGE — Egyptian Streetwear
+    ============================================================ */
+
+    :root {
+      --qahwa-brown: #6B3F1C;
+      --qahwa-cream: #F5EDD6;
+      --qahwa-dark: #111111;
+      --qahwa-gold: #C9933A;
+      --qahwa-steam: #E8E0CF;
+    }
+
+    /* Arabic font utility */
+    .font-arabic {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+
+    /* --- Page Hero -------------------------------------------- */
+    .page-hero {
+      background-color: var(--qahwa-dark);
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 20px,
+          rgba(201,147,58,0.04) 20px,
+          rgba(201,147,58,0.04) 21px
+        );
+    }
+
+    .page-hero .hero-tagline {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      color: var(--qahwa-gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: #fff;
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .page-hero .hero-sub {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      direction: rtl;
+    }
+
+    .page-hero .breadcrumb {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .page-hero .breadcrumb-item,
+    .page-hero .breadcrumb-item a {
+      color: rgba(255,255,255,0.5);
+    }
+
+    .page-hero .breadcrumb-item.active {
+      color: var(--qahwa-gold);
+    }
+
+    .page-hero .breadcrumb-item + .breadcrumb-item::before {
+      content: "/";
+      color: rgba(255,255,255,0.3);
+      padding: 0 0.75em;
+    }
+
+    /* --- Brand Story ------------------------------------------ */
+    .brand-story {
+      padding: 100px 0;
+      background: #fff;
+    }
+
+    .brand-story .story-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--qahwa-gold);
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+
+    .brand-story h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: var(--qahwa-dark);
+    }
+
+    .brand-story .h2-arabic {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: var(--qahwa-brown);
+      font-weight: 400;
+      margin-bottom: 2rem;
+      direction: rtl;
+      display: block;
+    }
+
+    .brand-story .lead-text {
+      font-size: 1rem;
+      line-height: 2;
+      color: #444;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-story .lead-text-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      line-height: 2;
+      color: #666;
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 1.5rem;
+      border-right: 3px solid var(--qahwa-gold);
+      padding-right: 1rem;
+    }
+
+    /* Image mosaic */
+    .story-mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+
+    .story-mosaic .img-main {
+      grid-column: 1 / 3;
+      height: 280px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .story-mosaic .img-small {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .story-mosaic .since-badge {
+      background: var(--qahwa-dark);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .story-mosaic .since-badge .year {
+      font-family: var(--heading-font, 'Marcellus', serif);
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--qahwa-gold);
+    }
+
+    .story-mosaic .since-badge .since-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .story-mosaic .since-badge .since-text-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      direction: rtl;
+    }
+
+    /* --- Stats Bar -------------------------------------------- */
+    .stats-bar {
+      background: var(--qahwa-dark);
+      color: #fff;
+      padding: 70px 0;
+      border-top: 2px solid var(--qahwa-gold);
+      border-bottom: 2px solid var(--qahwa-gold);
+    }
+
+    .stats-bar .stat-item {
+      text-align: center;
+      padding: 20px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stats-bar .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stats-bar .stat-number {
+      font-family: var(--heading-font, 'Marcellus', serif);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: #fff;
+      display: block;
+    }
+
+    .stats-bar .stat-suffix {
+      color: var(--qahwa-gold);
+      font-size: 2rem;
+    }
+
+    .stats-bar .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #777;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .stats-bar .stat-label-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(201,147,58,0.7);
+      margin-top: 2px;
+      display: block;
+      direction: rtl;
+    }
+
+    /* --- Process / Images Section ----------------------------- */
+    .process-section {
+      padding: 100px 0;
+      background: var(--qahwa-cream);
+    }
+
+    .process-section .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--qahwa-brown);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .process-section h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--qahwa-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .process-section .h2-arabic {
+      font-family: 'Cairo', sans-serif;
+      color: var(--qahwa-brown);
+      font-size: 1.3rem;
+      font-weight: 400;
+      direction: rtl;
+      display: block;
+      margin-bottom: 2rem;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .process-img-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-img-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .process-img-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .process-img-card .card-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+      padding: 30px 20px 20px;
+    }
+
+    .process-img-card .card-label h5 {
+      color: #fff;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0 4px;
+    }
+
+    .process-img-card .card-label span {
+      font-family: 'Cairo', sans-serif;
+      color: var(--qahwa-gold);
+      font-size: 0.85rem;
+      direction: rtl;
+      display: block;
+      text-align: right;
+    }
+
+    /* --- Mission & Values ------------------------------------ */
+    .mission-section {
+      padding: 100px 0;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-section .bg-text {
+      font-size: calc(2rem + 8vw);
+      font-family: var(--heading-font, 'Marcellus', serif);
+      color: #f0f0f0;
+      position: absolute;
+      top: 30px;
+      right: -20px;
+      z-index: 0;
+      line-height: 1;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .value-card {
+      padding: 40px 30px;
+      border: 1px solid #e8e8e8;
+      position: relative;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      height: 100%;
+      z-index: 1;
+      background: #fff;
+    }
+
+    .value-card:hover {
+      border-color: var(--qahwa-gold);
+      transform: translateY(-4px);
+    }
+
+    .value-card .value-number {
+      font-family: var(--heading-font, 'Marcellus', serif);
+      font-size: 3.5rem;
+      color: #f0f0f0;
+      line-height: 1;
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      transition: color 0.3s ease;
+    }
+
+    .value-card:hover .value-number {
+      color: var(--qahwa-gold);
+      opacity: 0.4;
+    }
+
+    .value-card .value-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+      color: var(--qahwa-brown);
+    }
+
+    .value-card h5 {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-size: 1rem;
+      color: var(--qahwa-dark);
+    }
+
+    .value-card .value-title-ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      color: var(--qahwa-gold);
+      direction: rtl;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: #666;
+      margin: 0 0 0.5rem;
+    }
+
+    .value-card .p-arabic {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.9;
+      color: #999;
+      direction: rtl;
+      text-align: right;
+      margin: 0;
+    }
+
+    /* --- CTA Banner ------------------------------------------- */
+    .about-cta {
+      background: var(--qahwa-dark);
+      color: #fff;
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 30px,
+          rgba(201,147,58,0.03) 30px,
+          rgba(201,147,58,0.03) 31px
+        );
+    }
+
+    .about-cta .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-cta h2 {
+      color: #fff;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-cta .h2-arabic {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      color: var(--qahwa-gold);
+      font-weight: 300;
+      direction: rtl;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-cta p {
+      color: #aaa;
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      line-height: 1.9;
+    }
+
+    .btn-gold {
+      background: var(--qahwa-gold);
+      color: #fff;
+      padding: 14px 40px;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--qahwa-brown);
+      color: #fff;
+    }
+
+    .btn-outline-gold {
+      border: 1px solid rgba(201,147,58,0.5);
+      color: var(--qahwa-gold);
+      padding: 14px 40px;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(201,147,58,0.1);
+      border-color: var(--qahwa-gold);
+      color: var(--qahwa-gold);
+    }
+
+    /* --- Testimonials ----------------------------------------- */
+    .about-testimonials {
+      background: var(--qahwa-cream);
+    }
+
+    /* --- Divider --------------------------------------------- */
+    .section-divider {
+      height: 1px;
+      background: #ebebea;
+      margin: 0;
+    }
+
+    /* --- Responsive ------------------------------------------ */
+    @media (max-width: 991px) {
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .process-grid .process-img-card:last-child {
+        grid-column: 1 / 3;
+      }
+      .stats-bar .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .stats-bar .stat-item:last-child {
+        border-bottom: none;
+      }
+      .page-hero h1 {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-grid .process-img-card:last-child {
+        grid-column: auto;
+      }
+      .story-mosaic .img-main {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body class="about-page">
+
+  <!-- SVG SPRITE DEFS -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <defs>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="instagram" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M11 3.5h1M4.5.5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Zm3 10a3 3 0 1 1 0-6a3 3 0 0 1 0 6Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="facebook" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M7.5 14.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Zm0 0v-8a2 2 0 0 1 2-2h.5m-5 4h5" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="twitter" viewBox="0 0 15 15">
+        <path fill="currentColor" d="m14.478 1.5l.5-.033a.5.5 0 0 0-.871-.301l.371.334Zm-.498 2.959a.5.5 0 1 0-1 0h1Zm-6.49.082h-.5h.5Zm0 .959h.5h-.5Zm-6.99 7V12a.5.5 0 0 0-.278.916L.5 12.5Zm.998-11l.469-.175a.5.5 0 0 0-.916-.048l.447.223Zm3.994 9l.354.353a.5.5 0 0 0-.195-.827l-.159.474Zm7.224-8.027l-.37.336l.18.199l.265-.04l-.075-.495Zm1.264-.94c.051.778.003 1.25-.123 1.606c-.122.345-.336.629-.723 1l.692.722c.438-.42.776-.832.974-1.388c.193-.546.232-1.178.177-2.006l-.998.066Zm0 3.654V4.46h-1v.728h1Zm-6.99-.646V5.5h1v-.959h-1Zm0 .959V6h1v-.5h-1ZM10.525 1a3.539 3.539 0 0 0-3.537 3.541h1A2.539 2.539 0 0 1 10.526 2V1Zm2.454 4.187C12.98 9.503 9.487 13 5.18 13v1c4.86 0 8.8-3.946 8.8-8.813h-1ZM1.03 1.675C1.574 3.127 3.614 6 7.49 6V5C4.174 5 2.421 2.54 1.966 1.325l-.937.35Zm.021-.398C.004 3.373-.157 5.407.604 7.139c.759 1.727 2.392 3.055 4.73 3.835l.317-.948c-2.155-.72-3.518-1.892-4.132-3.29c-.612-1.393-.523-3.11.427-5.013l-.895-.446Zm4.087 8.87C4.536 10.75 2.726 12 .5 12v1c2.566 0 4.617-1.416 5.346-2.147l-.708-.706Zm7.949-8.009A3.445 3.445 0 0 0 10.526 1v1c.721 0 1.37.311 1.82.809l.74-.671Zm-.296.83a3.513 3.513 0 0 0 2.06-1.134l-.744-.668a2.514 2.514 0 0 1-1.466.813l.15.989ZM.222 12.916C1.863 14.01 3.583 14 5.18 14v-1c-1.63 0-3.048-.011-4.402-.916l-.556.832Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="pinterest" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="m4.5 13.5l3-7m-3.236 3a2.989 2.989 0 0 1-.764-2V7A3.5 3.5 0 0 1 7 3.5h1A3.5 3.5 0 0 1 11.5 7v.5a3 3 0 0 1-3 3a2.081 2.081 0 0 1-1.974-1.423L6.5 9m1 5.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="youtube" viewBox="0 0 15 15">
+        <path fill="currentColor" d="m1.61 12.738l-.104.489l.105-.489Zm11.78 0l.104.489l-.105-.489Zm0-10.476l.104-.489l-.105.489Zm-11.78 0l.106.489l-.105-.489ZM6.5 5.5l.277-.416A.5.5 0 0 0 6 5.5h.5Zm0 4H6a.5.5 0 0 0 .777.416L6.5 9.5Zm3-2l.277.416a.5.5 0 0 0 0-.832L9.5 7.5ZM0 3.636v7.728h1V3.636H0Zm15 7.728V3.636h-1v7.728h1ZM1.506 13.227c3.951.847 8.037.847 11.988 0l-.21-.978a27.605 27.605 0 0 1-11.568 0l-.21.978ZM13.494 1.773a28.606 28.606 0 0 0-11.988 0l.21.978a27.607 27.607 0 0 1 11.568 0l.21-.978ZM15 3.636c0-.898-.628-1.675-1.506-1.863l-.21.978c.418.09.716.458.716.885h1Zm-1 7.728a.905.905 0 0 1-.716.885l.21.978A1.905 1.905 0 0 0 15 11.364h-1Zm-14 0c0 .898.628 1.675 1.506 1.863l.21-.978A.905.905 0 0 1 1 11.364H0Zm1-7.728c0-.427.298-.796.716-.885l-.21-.978A1.905 1.905 0 0 0 0 3.636h1ZM6 5.5v4h1v-4H6Zm.777 4.416l3-2l-.554-.832l-3 2l.554.832Zm3-2.832l-3-2l-.554.832l3 2l.554-.832Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="search" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="heart" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M20.16 4.61A6.27 6.27 0 0 0 12 4a6.27 6.27 0 0 0-8.16 9.48l7.45 7.45a1 1 0 0 0 1.42 0l7.45-7.45a6.27 6.27 0 0 0 0-8.87Zm-1.41 7.46L12 18.81l-6.75-6.74a4.28 4.28 0 0 1 3-7.3a4.25 4.25 0 0 1 3 1.25a1 1 0 0 0 1.42 0a4.27 4.27 0 0 1 6 6.05Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="cart" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M8.5 19a1.5 1.5 0 1 0 1.5 1.5A1.5 1.5 0 0 0 8.5 19ZM19 16H7a1 1 0 0 1 0-2h8.491a3.013 3.013 0 0 0 2.885-2.176l1.585-5.55A1 1 0 0 0 19 5H6.74a3.007 3.007 0 0 0-2.82-2H3a1 1 0 0 0 0 2h.921a1.005 1.005 0 0 1 .962.725l.155.545v.005l1.641 5.742A3 3 0 0 0 7 18h12a1 1 0 0 0 0-2Zm-1.326-9l-1.22 4.274a1.005 1.005 0 0 1-.963.726H8.754l-.255-.892L7.326 7ZM16.5 19a1.5 1.5 0 1 0 1.5 1.5a1.5 1.5 0 0 0-1.5-1.5Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- PRELOADER -->
+  <div class="preloader text-white fs-6 text-uppercase overflow-hidden"></div>
+
+  <!-- SEARCH POPUP -->
+  <div class="search-popup">
+    <div class="search-popup-container">
+      <form role="search" method="get" class="form-group" action="">
+        <input type="search" id="search-form" class="form-control border-0 border-bottom"
+          placeholder="Type and press enter" value="" name="s" />
+        <button type="submit" class="search-submit border-0 position-absolute bg-white" style="top: 15px;right: 15px;">
+          <svg class="search" width="24" height="24"><use xlink:href="#search"></use></svg>
+        </button>
+      </form>
+      <h5 class="cat-list-title">Browse Categories</h5>
+      <ul class="cat-list">
+        <li class="cat-list-item"><a href="#" title="T-Shirts">T-Shirts</a></li>
+        <li class="cat-list-item"><a href="#" title="Hoodies">Hoodies</a></li>
+        <li class="cat-list-item"><a href="#" title="Sweatshirts">Sweatshirts</a></li>
+        <li class="cat-list-item"><a href="#" title="Accessories">Accessories</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CART OFFCANVAS -->
+  <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart" aria-labelledby="My Cart">
+    <div class="offcanvas-header justify-content-center">
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="order-md-last">
+        <h4 class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-primary">Your cart</span>
+          <span class="badge bg-primary rounded-pill">0</span>
+        </h4>
+        <p class="text-muted text-center mt-5">Your cart is empty.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-light text-uppercase fs-6 p-3 border-bottom align-items-center">
+    <div class="container-fluid">
+      <div class="row justify-content-between align-items-center w-100">
+        <div class="col-auto">
+          <a class="navbar-brand text-white" href="index.html">
+            <div class="logo">Qahwa</div>
+          </a>
+        </div>
+        <div class="col-auto">
+          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+              <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
+                <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="faqs.html">FAQs</a></li>
+                <li class="nav-item"><a class="nav-link" href="tips.html">Tips</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-3 col-lg-auto">
+          <ul class="list-unstyled d-flex m-0">
+            <li class="d-none d-lg-block">
+              <a href="index.html" class="text-uppercase mx-3">Wishlist <span class="wishlist-count">(0)</span></a>
+            </li>
+            <li class="d-none d-lg-block">
+              <a href="index.html" class="text-uppercase mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">Cart <span class="cart-count">(0)</span></a>
+            </li>
+            <li class="d-lg-none">
+              <a href="#" class="mx-2">
+                <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#heart"></use></svg>
+              </a>
+            </li>
+            <li class="d-lg-none">
+              <a href="#" class="mx-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
+                <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#cart"></use></svg>
+              </a>
+            </li>
+            <li class="search-box mx-2">
+              <a href="#search" class="search-button">
+                <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#search"></use></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       PAGE HERO
+  ============================================================ -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-8">
+          <span class="hero-tagline">Don't Sip It, Drip It — قهوة</span>
+          <h1 class="section-title txt-fx domino" data-aos="fade-up">About Us</h1>
+          <p class="hero-sub" data-aos="fade-up" data-aos-delay="150">من الشارع المصري للعالم</p>
+          <nav aria-label="breadcrumb" data-aos="fade-up" data-aos-delay="250">
+            <ol class="breadcrumb justify-content-center mt-3">
+              <li class="breadcrumb-item"><a href="index.html" class="item-anchor border-animation-left">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">About</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BRAND STORY SECTION
+  ============================================================ -->
+  <section class="brand-story">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Images column -->
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+          <div class="story-mosaic">
+            <img src="/images/New folder/Screenshot 2026-04-18 145101.png" alt="Qahwa Atelier — Pattern Making" class="img-main">
+            <img src="/images/New folder/Screenshot 2026-04-18 145141.png" alt="Qahwa Warehouse" class="img-small">
+            <div class="since-badge img-small">
+              <span class="year">2020</span>
+              <span class="since-label">Since / منذ</span>
+              <span class="since-text-ar">قهوة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text column -->
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+          <span class="story-label">Our Story / قصتنا</span>
+          <h2 class="section-title">Crafted for Those Who Have Something to Say</h2>
+          <span class="h2-arabic">مصنوع لمن عنده كلمة يقولها</span>
+
+          <p class="lead-text">
+            Qahwa started as a passion project — a group of Egyptian creatives who couldn't find streetwear that spoke their language, so they made their own.
+          </p>
+          <p class="lead-text-ar">
+            قهوة بدأت كفكرة بسيطة — شباب مصري عندهم حاجة يقولوها بس مالقوش التيشرت اللي يعبر عنهم، فقررنا نعمله بإيدينا.
+          </p>
+
+          <p class="lead-text">
+            The name "Qahwa" symbolizes the gathering place. The cafe is where ideas are born, where debates happen, where culture is made. That energy lives in every piece we drop.
+          </p>
+          <p class="lead-text-ar">
+            اسم قهوة مش بس اسم — قهوة هي المكان اللي بنقعد فيه نحكي، نجادل، نحلم، ونرسم. ده الشعور اللي عايزين كل قطعة تديها لك.
+          </p>
+
+          <div class="mt-4">
+            <a href="shop.html" class="btn btn-dark text-uppercase me-3">Shop Collection</a>
+            <a href="#our-process" class="btn-link text-uppercase">Our Process</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS BAR
+  ============================================================ -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="row g-0">
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="0">
+          <div class="stat-item">
+            <span class="stat-number" data-target="100">0<span class="stat-suffix">%</span></span>
+            <span class="stat-label">Made in Egypt</span>
+            <span class="stat-label-ar">صنع في مصر</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="150">
+          <div class="stat-item">
+            <span class="stat-number" data-target="3">0<span class="stat-suffix">+</span></span>
+            <span class="stat-label">Drops Released</span>
+            <span class="stat-label-ar">كولكشن نزل</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-item">
+            <span class="stat-number" data-target="38">0<span class="stat-suffix"></span></span>
+            <span class="stat-label">Happy Customers</span>
+            <span class="stat-label-ar">عميل سعيد</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="450">
+          <div class="stat-item">
+            <span class="stat-number" data-target="1">0<span class="stat-suffix"></span></span>
+            <span class="stat-label">Voice: Egyptian Streets</span>
+            <span class="stat-label-ar">صوت الشارع المصري</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS / BEHIND THE SCENES
+  ============================================================ -->
+  <section class="process-section" id="our-process">
+    <div class="container">
+
+      <div class="row mb-5">
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="section-label">Behind the Scenes / وراء الكواليس</span>
+          <h2 class="section-title">From Fabric to the Streets</h2>
+          <span class="h2-arabic">من القماش للشارع</span>
+        </div>
+        <div class="col-lg-6 d-flex align-items-end" data-aos="fade-up" data-aos-delay="150">
+          <div>
+            <p style="line-height:1.9; margin-bottom:0.8rem;">
+              We aren't just a clothing brand; we are a movement bringing the Egyptian street voice to the world. Every thread is woven with quality and confidence.
+            </p>
+            <p class="font-arabic" style="direction:rtl;text-align:right;line-height:2;color:#666;margin:0;">
+              إحنا مش مجرد براند لبس، إحنا حركة بتوصل صوت الشارع المصري للعالم. كل خيط معمول بجودة عالمية تخليك واثق في نفسك.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-grid" data-aos="zoom-out">
+        <div class="process-img-card">
+          <img src="/images/New folder/Screenshot 2026-04-18 145101.png" alt="Pattern Making">
+          <div class="card-label">
+            <h5>Pattern Making</h5>
+            <span>تفصيل الباترون</span>
+          </div>
+        </div>
+        <div class="process-img-card">
+          <img src="/images/New folder/Screenshot 2026-04-18 145141.png" alt="Quality Stock">
+          <div class="card-label">
+            <h5>Quality Stock</h5>
+            <span>خامات من تحت إيدنا</span>
+          </div>
+        </div>
+        <div class="process-img-card">
+          <img src="/images/New folder/Screenshot 2026-04-18 145210.png" alt="Color Range">
+          <div class="card-label">
+            <h5>Wide Color Range</h5>
+            <span>ألوان تعبر عن كل حاجة</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       MISSION & VALUES
+  ============================================================ -->
+  <section class="mission-section">
+    <div class="container position-relative">
+
+      <div class="bg-text txt-fx domino">قهوة</div>
+
+      <div class="row mb-5">
+        <div class="col-lg-6" data-aos="fade-up">
+          <span style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--qahwa-gold);display:block;margin-bottom:1rem;">What We Stand For / إيه اللي إحنا شايفينه</span>
+          <h2 class="section-title">Our Mission & Core Values</h2>
+        </div>
+        <div class="col-lg-6 d-flex align-items-end" data-aos="fade-up" data-aos-delay="150">
+          <p style="line-height:1.9;margin:0;">
+          Our mission is to bridge the gap between luxury quality and affordability. We are a local brand dedicated to delivering exceptional craftsmanship and high value without the premium price tag, ensuring every customer feels truly valued."</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Value 1 -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+          <div class="value-card">
+            <span class="value-number">01</span>
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <h5>Quality First</h5>
+            <span class="value-title-ar">الجودة فوق كل حاجة</span>
+            <p>Every piece is cut, stitched, and finished to a standard that lasts. No shortcuts, no compromise.</p>
+            <p class="p-arabic">كل قطعة بتتعمل بمعيار عالي. مفيش اختصارات.</p>
+          </div>
+        </div>
+
+        <!-- Value 2 -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+          <div class="value-card">
+            <span class="value-number">02</span>
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/>
+            </svg>
+            <h5>Egyptian Identity</h5>
+            <span class="value-title-ar">هوية مصرية أصيلة</span>
+            <p>We celebrate where we come from. Our designs carry the voice and spirit of Egyptian street culture.</p>
+            <p class="p-arabic">بنفتخر بأصلنا. تصميماتنا بتحمل روح الشارع المصري.</p>
+          </div>
+        </div>
+
+        <!-- Value 3 -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="value-card">
+            <span class="value-number">03</span>
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <h5>Community</h5>
+            <span class="value-title-ar">المجتمع قبل كل حاجة</span>
+            <p>Fashion belongs to everyone. We build spaces — physical and digital — where creatives connect and thrive.</p>
+            <p class="p-arabic">اللبس ده لكل الناس. بنبني مساحة للمبدعين يتقابلوا فيها.</p>
+          </div>
+        </div>
+
+        <!-- Value 4 -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="450">
+          <div class="value-card">
+            <span class="value-number">04</span>
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <h5>Authenticity</h5>
+            <span class="value-title-ar">أصالة بلا تكلف</span>
+            <p>No trends chased for the sake of it. We drop what we believe in — real, raw, and always Qahwa.</p>
+            <p class="p-arabic">مش بنركض ورا التريند. بنطلع اللي إحنا واثقين فيه.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section class="testimonials about-testimonials py-5">
+    <div class="section-header text-center mt-5">
+      <h3 class="section-title">What Our Customers Say / عملاؤنا بيقولوا إيه</h3>
+    </div>
+    <div class="swiper testimonial-swiper overflow-hidden my-5">
+      <div class="swiper-wrapper d-flex">
+        <div class="swiper-slide">
+          <div class="testimonial-item text-center">
+            <blockquote>
+              <p>"Qahwa pieces have become staples in my wardrobe. The quality is unmatched and the fit is always perfect."</p>
+              <div class="review-title text-uppercase">— Ahmed K., Cairo</div>
+            </blockquote>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-item text-center">
+            <blockquote>
+              <p>"أخيرًا براند مصري بيتكلم بلسانا. كل قطعة فيها روح حقيقية."</p>
+              <div class="review-title text-uppercase">— Mariam S., Alexandria</div>
+            </blockquote>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-item text-center">
+            <blockquote>
+              <p>"The craftsmanship is extraordinary. You can tell every garment is made with genuine passion and care."</p>
+              <div class="review-title text-uppercase">— Omar F., Giza</div>
+            </blockquote>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-item text-center">
+            <blockquote>
+              <p>"قهوة مش مجرد لبس، ده أسلوب حياة. فخور إني أرتديه."</p>
+              <div class="review-title text-uppercase">— Youssef M., Mansoura</div>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-swiper-pagination d-flex justify-content-center mb-5"></div>
+  </section>
+
+  <!-- ============================================================
+       CTA BANNER
+  ============================================================ -->
+  <section class="about-cta">
+    <div class="container text-center">
+      <h2 class="section-title" data-aos="fade-up">Ready to Wear the Difference?</h2>
+      <span class="h2-arabic" data-aos="fade-up" data-aos-delay="100">حلمنا لم يتحقق إلا بك!</span>
+      <p data-aos="fade-up" data-aos-delay="150">
+        Explore our latest drops and discover pieces crafted for those who believe
+        that what you wear is an extension of who you are.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3" data-aos="fade-up" data-aos-delay="300">
+        <a href="shop.html" class="btn-gold">Shop Now</a>
+        <a href="#" class="btn-outline-gold">View Lookbook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer" class="mt-5">
+    <div class="container">
+      <div class="row d-flex flex-wrap justify-content-between py-5">
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-001">
+            
+            <p>Egyptian streetwear born from culture, crafted with pride. Don't sip it, drip it.</p>
+            <p class="font-arabic" style="font-size:0.9rem;direction:rtl;color:#888;">متسقهاش — اعملها درب.</p>
+            <div class="social-links">
+              <ul class="list-unstyled d-flex flex-wrap gap-3">
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#facebook"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#twitter"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#youtube"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#pinterest"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#instagram"></use></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-002">
+            <h5 class="widget-title text-uppercase mb-4">Quick Links</h5>
+            <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
+              <li class="menu-item"><a href="index.html" class="item-anchor">Home</a></li>
+              <li class="menu-item"><a href="about.html" class="item-anchor">About</a></li>
+              <li class="menu-item"><a href="shop.html" class="item-anchor">Shop</a></li>
+              <li class="menu-item"><a href="contact.html" class="item-anchor">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-003">
+            <h5 class="widget-title text-uppercase mb-4">Help & Info</h5>
+            <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
+              <li class="menu-item"><a href="#" class="item-anchor">Track Your Order</a></li>
+              <li class="menu-item"><a href="#" class="item-anchor">Returns + Exchanges</a></li>
+              <li class="menu-item"><a href="#" class="item-anchor">Shipping + Delivery</a></li>
+              <li class="menu-item"><a href="faqs.html" class="item-anchor">FAQs</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-004 border-animation-left">
+            <h5 class="widget-title text-uppercase mb-4">Contact Us</h5>
+            <p>Questions? <a href="mailto:contact@qahwa.eg" class="item-anchor">contact@qahwa.eg</a></p>
+            <p>Support? <a href="tel:+201001234567" class="item-anchor">+20 100 123 4567</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="border-top py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 d-flex flex-wrap">
+            <div class="payment-option">
+              <span>Payment Option:</span>
+              <img src="images/visa-card.png" alt="card">
+              <img src="images/paypal-card.png" alt="card">
+              <img src="images/master-card.png" alt="card">
+            </div>
+          </div>
+          <div class="col-md-6 text-end">
+            <p>© Copyright 2024 Qahwa | قهوة. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/plugins.js"></script>
+  <script src="js/SmoothScroll.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="js/script.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      /* Testimonial Swiper */
+      if (typeof Swiper !== 'undefined') {
+        new Swiper('.testimonial-swiper', {
+          loop: true,
+          centeredSlides: true,
+          slidesPerView: 'auto',
+          speed: 800,
+          autoplay: { delay: 4500, disableOnInteraction: false },
+          pagination: {
+            el: '.testimonial-swiper-pagination',
+            clickable: true,
+          },
+        });
+      }
+
+      /* Counter Animation */
+      function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number[data-target]');
+        counters.forEach(function (counter) {
+          const target = parseInt(counter.getAttribute('data-target'), 10);
+          const suffix = counter.querySelector('.stat-suffix') ? counter.querySelector('.stat-suffix').outerHTML : '';
+          const duration = 1800;
+          const step = Math.ceil(target / (duration / 16));
+          let current = 0;
+          const update = function () {
+            current += step;
+            if (current >= target) {
+              counter.innerHTML = target + suffix;
+            } else {
+              counter.innerHTML = current + suffix;
+              requestAnimationFrame(update);
+            }
+          };
+          requestAnimationFrame(update);
+        });
+      }
+
+      const statsBar = document.querySelector('.stats-bar');
+      if (statsBar) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounters();
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        observer.observe(statsBar);
+      }
+
+      /* Value Cards stagger */
+      const valueCards = document.querySelectorAll('.value-card');
+      if (valueCards.length && 'IntersectionObserver' in window) {
+        const cardObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+              cardObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        valueCards.forEach(function (card, i) {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(30px)';
+          card.style.transition = 'opacity 0.5s ease ' + (i * 0.1) + 's, transform 0.5s ease ' + (i * 0.1) + 's';
+          cardObserver.observe(card);
+        });
+      }
+
+    });
+  </script>
+
+</body>
+</html>

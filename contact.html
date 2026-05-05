@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Contact Us - Qahwa Fashion Store</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="TemplatesJungle">
+  <meta name="keywords" content="ecommerce,fashion,store,contact">
+  <meta name="description" content="Contact Qahwa Fashion Store">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+  <link rel="stylesheet" type="text/css" href="css/vendor.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Marcellus&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       CONTACT PAGE — Additional Styles
+       ========================================================= */
+
+    /* --- Hero / Page Header --------------------------------- */
+    .page-hero {
+      position: relative;
+      background-color: #F1F1F0;
+      padding: 120px 0 80px;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('images/pattern-bg.png') repeat;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .page-hero .title-xlarge {
+      font-size: calc(3rem + 8vw);
+      color: #e4e4e2;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-hero .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .page-hero .breadcrumb {
+      justify-content: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      gap: 0.5rem;
+    }
+
+    .page-hero .breadcrumb-item + .breadcrumb-item::before {
+      content: "—";
+      color: #8C907E;
+      padding-right: 0.5rem;
+    }
+
+    .page-hero .breadcrumb-item a {
+      color: #8f8f8f;
+      text-decoration: none;
+    }
+
+    .page-hero .breadcrumb-item.active {
+      color: #111;
+    }
+
+    /* --- Info Cards ----------------------------------------- */
+    .contact-info-section {
+      background: #fff;
+    }
+
+    .info-card {
+      text-align: center;
+      padding: 50px 30px;
+      border: 1px solid #ebebea;
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+      height: 100%;
+    }
+
+    .info-card:hover {
+      border-color: #8C907E;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+    }
+
+    .info-card .icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border: 1px solid #ebebea;
+      border-radius: 50%;
+      margin-bottom: 24px;
+      color: #8C907E;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .info-card:hover .icon-wrap {
+      background: #8C907E;
+      border-color: #8C907E;
+      color: #fff;
+    }
+
+    .info-card h5 {
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .info-card p,
+    .info-card a {
+      font-size: 0.95rem;
+      color: #8f8f8f;
+      text-decoration: none;
+      line-height: 1.8;
+      display: block;
+    }
+
+    .info-card a:hover {
+      color: #111;
+    }
+
+    /* --- Contact Form Section ------------------------------- */
+    .contact-form-section {
+      background: #F1F1F0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-form-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('images/pattern-bg.png') repeat;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .contact-form-section .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8C907E;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .contact-form-section .section-heading {
+      font-family: "Marcellus", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #111;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .contact-form-section .section-desc {
+      color: #8f8f8f;
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 420px;
+    }
+
+    /* Decorative vertical line */
+    .contact-side-line {
+      display: none;
+    }
+
+    @media (min-width: 992px) {
+      .contact-side-line {
+        display: block;
+        width: 1px;
+        background: linear-gradient(to bottom, transparent, #8C907E, transparent);
+        position: absolute;
+        top: 10%;
+        bottom: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+    }
+
+    /* Form Styles */
+    .contact-form .form-floating label {
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    .contact-form .form-control,
+    .contact-form .form-select {
+      border: 0;
+      border-bottom: 1px solid #d9d9d9;
+      border-radius: 0;
+      background: transparent;
+      padding-left: 0;
+      font-family: "Jost", sans-serif;
+      font-size: 1rem;
+      color: #111;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form .form-control:focus,
+    .contact-form .form-select:focus {
+      background: transparent;
+      border-bottom-color: #8C907E;
+      box-shadow: none;
+      outline: none;
+    }
+
+    .contact-form .form-floating {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .contact-form textarea.form-control {
+      min-height: 130px;
+      resize: none;
+    }
+
+    /* Floating label fix for bottom-border only */
+    .contact-form .form-floating > .form-control:not(:placeholder-shown) ~ label,
+    .contact-form .form-floating > .form-control:focus ~ label {
+      transform: scale(0.75) translateY(-1.4rem);
+      color: #8C907E;
+    }
+
+    /* Subject radio pills */
+    .subject-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .subject-group label {
+      cursor: pointer;
+    }
+
+    .subject-group input[type="radio"] {
+      display: none;
+    }
+
+    .subject-pill {
+      display: inline-block;
+      padding: 7px 20px;
+      border: 1px solid #d9d9d9;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8f8f8f;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .subject-group input[type="radio"]:checked + .subject-pill {
+      background: #111;
+      border-color: #111;
+      color: #fff;
+    }
+
+    .subject-group label:hover .subject-pill {
+      border-color: #8C907E;
+      color: #8C907E;
+    }
+
+    /* Submit button */
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-family: "Jost", sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0;
+      transition: background 0.3s ease, gap 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #8C907E;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 0;
+    }
+
+    .btn-submit:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-submit span,
+    .btn-submit svg {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-submit svg {
+      transition: transform 0.3s ease;
+    }
+
+    .btn-submit:hover svg {
+      transform: translateX(6px);
+    }
+
+    /* Form feedback */
+    .invalid-feedback {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: #c0392b;
+    }
+
+    .form-control.is-invalid {
+      border-bottom-color: #c0392b !important;
+    }
+
+    .form-control.is-valid {
+      border-bottom-color: #8C907E !important;
+      background-image: none;
+    }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .form-success .success-icon {
+      width: 64px;
+      height: 64px;
+      border: 2px solid #8C907E;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #8C907E;
+      margin-bottom: 20px;
+    }
+
+    .form-success h4 {
+      font-family: "Marcellus", serif;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .form-success p {
+      color: #8f8f8f;
+      font-size: 0.95rem;
+    }
+
+    /* --- Map Section ---------------------------------------- */
+    .map-section {
+      position: relative;
+    }
+
+    .map-section iframe {
+      display: block;
+      width: 100%;
+      height: 480px;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.5s ease;
+    }
+
+    .map-section:hover iframe {
+      filter: grayscale(30%) contrast(1);
+    }
+
+    .map-overlay-card {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      background: #fff;
+      padding: 30px 36px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      min-width: 260px;
+      z-index: 10;
+    }
+
+    @media (max-width: 767px) {
+      .map-overlay-card {
+        position: static;
+        box-shadow: none;
+        border-top: 3px solid #8C907E;
+        padding: 24px 20px;
+        min-width: unset;
+      }
+    }
+
+    .map-overlay-card .store-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8C907E;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .map-overlay-card h5 {
+      font-family: "Marcellus", serif;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .map-overlay-card address {
+      font-style: normal;
+      font-size: 0.88rem;
+      color: #8f8f8f;
+      line-height: 1.9;
+    }
+
+    .map-overlay-card .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #8f8f8f;
+      padding: 4px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .map-overlay-card .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .map-overlay-card .hours-row span:last-child {
+      color: #111;
+      font-weight: 500;
+    }
+
+    /* --- Newsletter Strip (reused from homepage) ------------ */
+    .newsletter-strip {
+      background: #111;
+      padding: 60px 0;
+    }
+
+    .newsletter-strip h4 {
+      font-family: "Marcellus", serif;
+      color: #fff;
+      font-size: 1.6rem;
+      margin: 0;
+    }
+
+    .newsletter-strip p {
+      color: #8f8f8f;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .newsletter-strip .form-control {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #444;
+      border-radius: 0;
+      color: #fff;
+      font-family: "Jost", sans-serif;
+      padding-left: 0;
+    }
+
+    .newsletter-strip .form-control::placeholder {
+      color: #666;
+    }
+
+    .newsletter-strip .form-control:focus {
+      background: transparent;
+      border-bottom-color: #8C907E;
+      box-shadow: none;
+      color: #fff;
+    }
+
+    .newsletter-strip .btn-nl {
+      background: #8C907E;
+      color: #fff;
+      border: none;
+      border-radius: 0;
+      font-family: "Jost", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      transition: background 0.3s ease;
+    }
+
+    .newsletter-strip .btn-nl:hover {
+      background: #5e624e;
+    }
+
+    /* --- FAQ accordion -------------------------------------- */
+    .faq-section {
+      background: #fff;
+    }
+
+    .faq-section .accordion-button {
+      font-family: "Marcellus", serif;
+      font-size: 1.1rem;
+      color: #111;
+      letter-spacing: 0.03em;
+    }
+
+    .faq-section .accordion-button:not(.collapsed) {
+      color: #8C907E;
+      background: transparent;
+    }
+
+    .faq-section .accordion-button:focus {
+      box-shadow: none;
+    }
+
+    .faq-section .accordion-body {
+      font-size: 0.95rem;
+      color: #8f8f8f;
+      line-height: 1.9;
+      padding-top: 8px;
+    }
+
+    .faq-section .accordion-item {
+      border: 0;
+      border-bottom: 1px solid #ebebea;
+    }
+
+    /* --- Social bar ----------------------------------------- */
+    .social-bar {
+      background: #F1F1F0;
+      padding: 50px 0;
+    }
+
+    .social-bar .social-item {
+      text-align: center;
+      padding: 30px 20px;
+      border: 1px solid transparent;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .social-bar .social-item:hover {
+      border-color: #8C907E;
+      transform: translateY(-4px);
+    }
+
+    .social-bar .social-item svg {
+      color: #8C907E;
+      margin-bottom: 12px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .social-bar .social-item span {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #111;
+      display: block;
+    }
+
+    /* Utility */
+    .section-divider {
+      width: 40px;
+      height: 2px;
+      background: #8C907E;
+      margin-bottom: 24px;
+    }
+
+    /* Character counter */
+    .char-counter {
+      font-size: 0.72rem;
+      color: #aaa;
+      text-align: right;
+      margin-top: -20px;
+      margin-bottom: 16px;
+    }
+
+    /* Preloader reuse */
+    .preloader {
+      position: fixed;
+      z-index: 99;
+      background: #111;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: height 0.8s cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+    .preloader.loaded { height: 0; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ SVG SPRITE (same as homepage) ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <defs>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="instagram" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor"
+          d="M11 3.5h1M4.5.5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Zm3 10a3 3 0 1 1 0-6a3 3 0 0 1 0 6Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="facebook" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor"
+          d="M7.5 14.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Zm0 0v-8a2 2 0 0 1 2-2h.5m-5 4h5" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="twitter" viewBox="0 0 15 15">
+        <path fill="currentColor"
+          d="m14.478 1.5l.5-.033a.5.5 0 0 0-.871-.301l.371.334Zm-.498 2.959a.5.5 0 1 0-1 0h1Zm-6.49.082h-.5h.5Zm0 .959h.5h-.5Zm-6.99 7V12a.5.5 0 0 0-.278.916L.5 12.5Zm.998-11l.469-.175a.5.5 0 0 0-.916-.048l.447.223Zm3.994 9l.354.353a.5.5 0 0 0-.195-.827l-.159.474Zm7.224-8.027l-.37.336l.18.199l.265-.04l-.075-.495Zm1.264-.94c.051.778.003 1.25-.123 1.606c-.122.345-.336.629-.723 1l.692.722c.438-.42.776-.832.974-1.388c.193-.546.232-1.178.177-2.006l-.998.066Zm0 3.654V4.46h-1v.728h1Zm-6.99-.646V5.5h1v-.959h-1Zm0 .959V6h1v-.5h-1ZM10.525 1a3.539 3.539 0 0 0-3.537 3.541h1A2.539 2.539 0 0 1 10.526 2V1Zm2.454 4.187C12.98 9.503 9.487 13 5.18 13v1c4.86 0 8.8-3.946 8.8-8.813h-1ZM1.03 1.675C1.574 3.127 3.614 6 7.49 6V5C4.174 5 2.421 2.54 1.966 1.325l-.937.35Zm.021-.398C.004 3.373-.157 5.407.604 7.139c.759 1.727 2.392 3.055 4.73 3.835l.317-.948c-2.155-.72-3.518-1.892-4.132-3.29c-.612-1.393-.523-3.11.427-5.013l-.895-.446Zm4.087 8.87C4.536 10.75 2.726 12 .5 12v1c2.566 0 4.617-1.416 5.346-2.147l-.708-.706Zm7.949-8.009A3.445 3.445 0 0 0 10.526 1v1c.721 0 1.37.311 1.82.809l.74-.671Zm-.296.83a3.513 3.513 0 0 0 2.06-1.134l-.744-.668a2.514 2.514 0 0 1-1.466.813l.15.989ZM.222 12.916C1.863 14.01 3.583 14 5.18 14v-1c-1.63 0-3.048-.011-4.402-.916l-.556.832Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="pinterest" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor"
+          d="m4.5 13.5l3-7m-3.236 3a2.989 2.989 0 0 1-.764-2V7A3.5 3.5 0 0 1 7 3.5h1A3.5 3.5 0 0 1 11.5 7v.5a3 3 0 0 1-3 3a2.081 2.081 0 0 1-1.974-1.423L6.5 9m1 5.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="youtube" viewBox="0 0 15 15">
+        <path fill="currentColor"
+          d="m1.61 12.738l-.104.489l.105-.489Zm11.78 0l.104.489l-.105-.489Zm0-10.476l.104-.489l-.105.489Zm-11.78 0l.106.489l-.105-.489ZM6.5 5.5l.277-.416A.5.5 0 0 0 6 5.5h.5Zm0 4H6a.5.5 0 0 0 .777.416L6.5 9.5Zm3-2l.277.416a.5.5 0 0 0 0-.832L9.5 7.5ZM0 3.636v7.728h1V3.636H0Zm15 7.728V3.636h-1v7.728h1ZM1.506 13.227c3.951.847 8.037.847 11.988 0l-.21-.978a27.605 27.605 0 0 1-11.568 0l-.21.978ZM13.494 1.773a28.606 28.606 0 0 0-11.988 0l.21.978a27.607 27.607 0 0 1 11.568 0l.21-.978ZM15 3.636c0-.898-.628-1.675-1.506-1.863l-.21.978c.418.09.716.458.716.885h1Zm-1 7.728a.905.905 0 0 1-.716.885l.21.978A1.905 1.905 0 0 0 15 11.364h-1Zm-14 0c0 .898.628 1.675 1.506 1.863l.21-.978A.905.905 0 0 1 1 11.364H0Zm1-7.728c0-.427.298-.796.716-.885l-.21-.978A1.905 1.905 0 0 0 0 3.636h1ZM6 5.5v4h1v-4H6Zm.777 4.416l3-2l-.554-.832l-3 2l.554.832Zm3-2.832l-3-2l-.554.832l3 2l.554-.832Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="search" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="heart" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M20.16 4.61A6.27 6.27 0 0 0 12 4a6.27 6.27 0 0 0-8.16 9.48l7.45 7.45a1 1 0 0 0 1.42 0l7.45-7.45a6.27 6.27 0 0 0 0-8.87Zm-1.41 7.46L12 18.81l-6.75-6.74a4.28 4.28 0 0 1 3-7.3a4.25 4.25 0 0 1 3 1.25a1 1 0 0 0 1.42 0a4.27 4.27 0 0 1 6 6.05Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="cart" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M8.5 19a1.5 1.5 0 1 0 1.5 1.5A1.5 1.5 0 0 0 8.5 19ZM19 16H7a1 1 0 0 1 0-2h8.491a3.013 3.013 0 0 0 2.885-2.176l1.585-5.55A1 1 0 0 0 19 5H6.74a3.007 3.007 0 0 0-2.82-2H3a1 1 0 0 0 0 2h.921a1.005 1.005 0 0 1 .962.725l.155.545v.005l1.641 5.742A3 3 0 0 0 7 18h12a1 1 0 0 0 0-2Zm-1.326-9l-1.22 4.274a1.005 1.005 0 0 1-.963.726H8.754l-.255-.892L7.326 7ZM16.5 19a1.5 1.5 0 1 0 1.5 1.5a1.5 1.5 0 0 0-1.5-1.5Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="check" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47Z" />
+      </symbol>
+      <!-- phone icon -->
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M19.44 13c-.22 0-.45-.07-.67-.12a9.44 9.44 0 0 1-1.31-.39a2 2 0 0 0-2.48 1l-.22.45a12.18 12.18 0 0 1-2.66-2.22a12.18 12.18 0 0 1-2.22-2.66l.42-.28a2 2 0 0 0 1-2.48a10.33 10.33 0 0 1-.39-1.31c-.05-.22-.09-.45-.12-.68a3 3 0 0 0-3-2.49h-3a3 3 0 0 0-3 3.41a19 19 0 0 0 16.52 16.46h.38a3 3 0 0 0 2-.76a3 3 0 0 0 1-2.25v-3a3 3 0 0 0-2.25-2.96Z" />
+      </symbol>
+      <!-- email icon -->
+      <symbol id="mail" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M19 4H5a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm-.67 2L12 10.75L5.67 6ZM19 18H5a1 1 0 0 1-1-1V7.25l7.4 5.55a1 1 0 0 0 .6.2a1 1 0 0 0 .6-.2L20 7.25V17a1 1 0 0 1-1 1Z" />
+      </symbol>
+      <!-- pin icon -->
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M12 2a8 8 0 1 0 8 8a8 8 0 0 0-8-8Zm0 14a6 6 0 1 1 6-6a6 6 0 0 1-6 6Zm0-10a4 4 0 1 0 4 4a4 4 0 0 0-4-4Zm0 6a2 2 0 1 1 2-2a2 2 0 0 1-2 2Zm0 4a10 10 0 0 0-9.33 6.4a1 1 0 1 0 1.86.74A8 8 0 0 1 12 18a8 8 0 0 1 7.47 5.14a1 1 0 0 0 .93.63a1 1 0 0 0 .37-.07a1 1 0 0 0 .56-1.3A10 10 0 0 0 12 16Z" />
+      </symbol>
+      <!-- arrow right -->
+      <symbol xmlns="http://www.w3.org/2000/svg" id="arrow-right" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M17.92 11.62a1 1 0 0 0-.21-.33l-5-5a1 1 0 0 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0l5-5a1 1 0 0 0 .21-.33a1 1 0 0 0 0-.76Z" />
+      </symbol>
+      <!-- clock icon -->
+      <symbol id="clock" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8 8 0 0 1-8 8Zm4.24-12.24l-3.53 3.53A1.5 1.5 0 1 0 14 13l3.54-3.54a1 1 0 0 0-1.3-1.7Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader text-white fs-6 text-uppercase overflow-hidden"></div>
+
+  <!-- ============ SEARCH POPUP ============ -->
+  <div class="search-popup">
+    <div class="search-popup-container">
+      <form role="search" method="get" class="form-group" action="">
+        <input type="search" id="search-form" class="form-control border-0 border-bottom"
+          placeholder="Type and press enter" value="" name="s" />
+        <button type="submit" class="search-submit border-0 position-absolute bg-white"
+          style="top: 15px;right: 15px;">
+          <svg class="search" width="24" height="24"><use xlink:href="#search"></use></svg>
+        </button>
+      </form>
+      <h5 class="cat-list-title">Browse Categories</h5>
+      <ul class="cat-list">
+        <li class="cat-list-item"><a href="#" title="Jackets">Jackets</a></li>
+        <li class="cat-list-item"><a href="#" title="T-shirts">T-shirts</a></li>
+        <li class="cat-list-item"><a href="#" title="Handbags">Handbags</a></li>
+        <li class="cat-list-item"><a href="#" title="Accessories">Accessories</a></li>
+        <li class="cat-list-item"><a href="#" title="Cosmetics">Cosmetics</a></li>
+        <li class="cat-list-item"><a href="#" title="Dresses">Dresses</a></li>
+        <li class="cat-list-item"><a href="#" title="Jumpsuits">Jumpsuits</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ CART OFFCANVAS ============ -->
+  <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart"
+    aria-labelledby="My Cart">
+    <div class="offcanvas-header justify-content-center">
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="order-md-last">
+        <h4 class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-primary">Your cart</span>
+          <span class="badge bg-primary rounded-pill">3</span>
+        </h4>
+        <ul class="list-group mb-3">
+          <li class="list-group-item d-flex justify-content-between lh-sm">
+            <div>
+              <h6 class="my-0">Dark florish onepiece</h6>
+              <small class="text-body-secondary">Size M</small>
+            </div>
+            <span class="text-body-secondary">$95</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between lh-sm">
+            <div>
+              <h6 class="my-0">Baggy Shirt</h6>
+              <small class="text-body-secondary">Size S</small>
+            </div>
+            <span class="text-body-secondary">$55</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between lh-sm">
+            <div>
+              <h6 class="my-0">Crop Sweater</h6>
+              <small class="text-body-secondary">Size L</small>
+            </div>
+            <span class="text-body-secondary">$50</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Total (USD)</span>
+            <strong>$200</strong>
+          </li>
+        </ul>
+        <button class="w-100 btn btn-primary btn-lg" type="submit">Continue to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR (exact structure from homepage)
+  ============================================================ -->
+  <nav class="navbar navbar-expand-lg bg-light text-uppercase fs-6 p-3 border-bottom align-items-center">
+    <div class="container-fluid">
+      <div class="row justify-content-between align-items-center w-100">
+
+           <!-- Logo -->
+        <div class="col-auto">
+          <a class="navbar-brand text-white" href="index.html">
+              <div class="logo">
+  Qahwa
+</div>
+          </a>
+        </div>
+
+        <div class="col-auto">
+          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+            aria-controls="offcanvasNavbar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+            aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+              <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body">
+              <ul class="navbar-nav justify-content-end flex-grow-1 gap-1 gap-md-5 pe-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html">HOME</a>
+                </li>
+                 <li class="nav-item">
+                  <a class="nav-link" href="about.html">About</a>
+                </li>
+                 <li class="nav-item">
+                  <a class="nav-link" href="shop.html">Shop</a>
+                </li>
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" href="#" id="dropdownHome" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Home</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownHome">
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 1</a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 2 </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 3 </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Home Layout 4 </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="dropdownShop" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Shop</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownShop">
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Three Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Three Column Wide </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Four Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Four Column Wide </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Six Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Shop Six Column Wide </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Product </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Product V2 </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="dropdownBlog" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Blog</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownBlog">
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Classic </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Grid with Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Grid Four Column </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog No Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Blog Right Sidebar </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Post </a>
+                    </li>
+                    <li>
+                      <a href="index.html" class="dropdown-item item-anchor">Single Post No Sidebar </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="dropdownPages" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Pages</a>
+                  <ul class="dropdown-menu list-unstyled" aria-labelledby="dropdownPages">
+                    <li>
+                      <a href="about.html" class="dropdown-item item-anchor">About </a>
+                    </li>
+                    <li>
+                      <a href="cart.html" class="dropdown-item item-anchor">Cart </a>
+                    </li>
+                    <li>
+                      <a href="checkout.html" class="dropdown-item item-anchor">Checkout </a>
+                    </li>
+                    <li>
+                      <a href="coming-soon.html" class="dropdown-item item-anchor">Coming Soon </a>
+                    </li>
+                    <li>
+                      <a href="contact.html" class="dropdown-item item-anchor">Contact </a>
+                    </li>
+                    <li>
+                      <a href="faqs.html" class="dropdown-item item-anchor">FAQs </a>
+                    </li>
+                  </ul>
+                </li> -->
+                <li class="nav-item">
+                  <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faqs.html">FAQs</a>
+                </li>
+                 <li class="nav-item">
+                  <a class="nav-link" href="tips.html">tips</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-3 col-lg-auto">
+          <ul class="list-unstyled d-flex m-0">
+            <li class="d-none d-lg-block">
+              <a href="index.html" class="text-uppercase mx-3">Wishlist <span class="wishlist-count">(0)</span>
+              </a>
+            </li>
+            <li class="d-none d-lg-block">
+              <a href="index.html" class="text-uppercase mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                aria-controls="offcanvasCart">Cart <span class="cart-count">(0)</span>
+              </a>
+            </li>
+            <li class="d-lg-none">
+              <a href="#" class="mx-2">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#heart"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="d-lg-none">
+              <a href="#" class="mx-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                aria-controls="offcanvasCart">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#cart"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="search-box" class="mx-2">
+              <a href="#search" class="search-button">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <use xlink:href="#search"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       1. PAGE HERO
+  ============================================================ -->
+  <section class="page-hero">
+    <div class="title-xlarge font-marcellus">Contact</div>
+    <div class="container">
+      <div class="hero-content">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-3" data-aos="fade-up">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contact</li>
+          </ol>
+        </nav>
+        <h1 class="section-title" data-aos="fade-up" data-aos-delay="100">Get In Touch</h1>
+        <p class="text-secondary mt-3 mb-0" style="font-size:1rem;" data-aos="fade-up" data-aos-delay="200">
+          We'd love to hear from you — questions, collabs, or just a hello.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. CONTACT INFO CARDS
+  ============================================================ -->
+  <section class="contact-info-section py-5">
+    <div class="container">
+      <div class="row g-0 mt-4">
+
+        <!-- Phone -->
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <div class="info-card">
+            <div class="icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#phone"></use></svg>
+            </div>
+            <h5>Call Us</h5>
+            <a href="tel:+437201152780">+43 720 11 52 780</a>
+            <a href="tel:+437201152781">+43 720 11 52 781</a>
+            <p class="mt-2" style="font-size:0.8rem; letter-spacing:0.08em;">Mon – Sat: 9am – 6pm</p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="150">
+          <div class="info-card" style="border-left: 0; border-right: 0;">
+            <div class="icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#mail"></use></svg>
+            </div>
+            <h5>Email Us</h5>
+            <a href="mailto:hello@Qahwa.com">hello@Qahwa.com</a>
+            <a href="mailto:support@Qahwa.com">support@Qahwa.com</a>
+            <p class="mt-2" style="font-size:0.8rem; letter-spacing:0.08em;">Reply within 24 hours</p>
+          </div>
+        </div>
+
+        <!-- Address -->
+        
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. CONTACT FORM + SIDE INFO
+  ============================================================ -->
+  <section class="contact-form-section py-5" id="contact-form-section">
+    <div class="contact-side-line"></div>
+    <div class="container position-relative">
+      <div class="row g-5 align-items-start py-4">
+
+        <!-- Left: Copy & social -->
+        <div class="col-lg-5" data-aos="fade-right" data-aos-delay="0">
+          <span class="section-label">Send a message</span>
+          <div class="section-divider"></div>
+          <h2 class="section-heading">Let's Start a<br>Conversation</h2>
+          <p class="section-desc">
+            Whether you have a question about an order, want to collaborate, or simply want to share
+            your style story — our team is always here for you.
+          </p>
+
+          <!-- Working hours -->
+          <div class="mt-5">
+            <h6 class="text-uppercase mb-3" style="letter-spacing:0.12em; font-size:0.78rem;">Store Hours</h6>
+            <div style="border-top: 1px solid #ebebea;">
+              <div class="map-overlay-card" style="position:static; box-shadow:none; padding:0; min-width:unset; background:transparent;">
+                <div class="hours-row pt-3">
+                  <span>Working all week 
+</span>
+                </div>
+                <div class="hours-row">
+                  <span>All day</span>
+                </div>
+               
+              </div>
+            </div>
+          </div>
+
+          <!-- Social links -->
+          <div class="mt-5">
+            <h6 class="text-uppercase mb-3" style="letter-spacing:0.12em; font-size:0.78rem;">Follow Us</h6>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-secondary" aria-label="Instagram">
+                <svg width="22" height="22" viewBox="0 0 15 15"><use xlink:href="#instagram"></use></svg>
+              </a>
+              <a href="#" class="text-secondary" aria-label="Facebook">
+                <svg width="22" height="22" viewBox="0 0 15 15"><use xlink:href="#facebook"></use></svg>
+              </a>
+              <a href="#" class="text-secondary" aria-label="Twitter">
+                <svg width="22" height="22" viewBox="0 0 15 15"><use xlink:href="#twitter"></use></svg>
+              </a>
+              <a href="#" class="text-secondary" aria-label="Pinterest">
+                <svg width="22" height="22" viewBox="0 0 15 15"><use xlink:href="#pinterest"></use></svg>
+              </a>
+              <a href="#" class="text-secondary" aria-label="YouTube">
+                <svg width="22" height="22" viewBox="0 0 15 15"><use xlink:href="#youtube"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="col-lg-7" data-aos="fade-left" data-aos-delay="150">
+          <div class="bg-white p-4 p-md-5">
+
+            <!-- Success message (hidden until submit) -->
+            <div class="form-success" id="formSuccess">
+              <div class="success-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24"><use xlink:href="#check"></use></svg>
+              </div>
+              <h4>Message Sent!</h4>
+              <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+            </div>
+
+            <!-- The form -->
+            <form id="contactForm" class="contact-form needs-validation" novalidate>
+
+              <!-- Subject pills -->
+              <div class="mb-3">
+                <label class="d-block mb-2"
+                  style="font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:#aaa;">
+                  Subject
+                </label>
+                <div class="subject-group">
+                  <label>
+                    <input type="radio" name="subject" value="order" checked>
+                    <span class="subject-pill">Order</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="subject" value="returns">
+                    <span class="subject-pill">Returns</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="subject" value="collab">
+                    <span class="subject-pill">Collab</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="subject" value="press">
+                    <span class="subject-pill">Press</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="subject" value="other">
+                    <span class="subject-pill">Other</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Name + Email row -->
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="firstName" placeholder="First Name"
+                      required minlength="2">
+                    <label for="firstName">First Name</label>
+                    <div class="invalid-feedback">Please enter your first name.</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="lastName" placeholder="Last Name"
+                      required minlength="2">
+                    <label for="lastName">Last Name</label>
+                    <div class="invalid-feedback">Please enter your last name.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-floating">
+                <input type="email" class="form-control" id="email" placeholder="Email" required>
+                <label for="email">Email Address</label>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <div class="form-floating">
+                <input type="tel" class="form-control" id="phone" placeholder="Phone (optional)">
+                <label for="phone">Phone (optional)</label>
+              </div>
+
+              <!-- Message -->
+              <div class="form-floating">
+                <textarea class="form-control" id="message" placeholder="Your message"
+                  required minlength="20" maxlength="500"></textarea>
+                <label for="message">Your Message</label>
+                <div class="invalid-feedback">Please write a message (min 20 characters).</div>
+              </div>
+              <div class="char-counter"><span id="charCount">0</span> / 500</div>
+
+              <!-- Privacy -->
+              <div class="d-flex align-items-start gap-3 mb-4" style="font-size:0.82rem; color:#8f8f8f;">
+                <input type="checkbox" id="privacy" required
+                  style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:#8C907E;">
+                <label for="privacy">
+                  I agree to the
+                  <a href="#" style="color:#8C907E; text-decoration:none;">Privacy Policy</a>
+                  and consent to Qahwa contacting me about my enquiry.
+                  <span class="d-block text-danger" id="privacyError" style="display:none!important; font-size:0.75rem;"></span>
+                </label>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn-submit" id="submitBtn">
+                <span>Send Message</span>
+                <svg width="18" height="18" viewBox="0 0 24 24"><use xlink:href="#arrow-right"></use></svg>
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. MAP
+  ============================================================ -->
+  <!-- <section class="map-section" id="map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2658.9073497617893!2d16.368934315754803!3d48.20317847923109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476d079e5136ca9f%3A0xfdc9d5e5d1ef09a!2sVienna%2C%20Austria!5e0!3m2!1sen!2sus!4v1648226024741!5m2!1sen!2sus"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Qahwa Store Location">
+    </iframe> -->
+
+    <!-- Floating store card (hidden on mobile, shown below the map) -->
+    <!-- <div class="map-overlay-card d-none d-md-block">
+      <span class="store-label">Our Flagship Store</span>
+      <h5>Qahwa Vienna</h5>
+      <address>
+        14 Fashion Street<br>
+        Vienna, Austria 1010<br><br>
+        <a href="tel:+437201152780" style="color:#8C907E; text-decoration:none;">+43 720 11 52 780</a>
+      </address>
+    </div> -->
+
+    <!-- Mobile version of store card (below map) -->
+    /
+
+  <!-- ============================================================
+       5. FAQ SECTION
+  ============================================================ -->
+  <section class="faq-section py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-label d-block mb-3"
+              style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#8C907E;">
+              Quick Answers
+            </span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="accordion" id="faqAccordion" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq1-head">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  How long does delivery take?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1-head"
+                data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Standard delivery takes 3–5 business days within Europe, and 7–14 business days
+                  internationally. Express shipping options are available at checkout.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq2-head">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  What is your returns policy?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2-head"
+                data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  We offer free global returns within 30 days of purchase. Items must be unworn,
+                  unwashed and in their original packaging with all tags attached.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq3-head">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Can I change or cancel my order?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3-head"
+                data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Orders can be amended or cancelled within 2 hours of placing them. After that, the
+                  order enters processing and can no longer be changed. Please contact us immediately
+                  at hello@Qahwa.com for urgent requests.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq4-head">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Do you offer gift wrapping?
+                </button>
+              </h2>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4-head"
+                data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes! We offer complimentary special packaging for all orders. Simply select the
+                  "Gift Wrap" option at checkout and add a personal message if you wish.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq5-head">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  How do I track my order?
+                </button>
+              </h2>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5-head"
+                data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Once your order has been dispatched, you'll receive an email with a tracking number
+                  and a link to the carrier's website. You can also track orders in your account
+                  under "Order History".
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. NEWSLETTER STRIP
+  ============================================================ -->
+  <section class="newsletter-strip">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-5" data-aos="fade-right">
+          <h4>Stay in the Loop</h4>
+          <p class="mt-2">New arrivals, exclusive drops & style inspiration — delivered to you.</p>
+        </div>
+        <div class="col-md-7" data-aos="fade-left">
+          <form id="nlForm" class="d-flex gap-3 flex-wrap flex-md-nowrap">
+            <input type="email" id="nlEmail" placeholder="Your email address"
+              class="form-control form-control-lg flex-grow-1" required>
+            <button type="submit" class="btn-nl flex-shrink-0">Subscribe</button>
+          </form>
+          <p id="nlMsg" class="mt-2" style="font-size:0.8rem; color:#8C907E; display:none;">
+            ✓ You're subscribed! Welcome to the Qahwa family.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (exact structure from homepage)
+  ============================================================ -->
+  <footer id="footer" class="mt-5">
+    <div class="container">
+      <div class="row d-flex flex-wrap justify-content-between py-5">
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-001">
+            <!-- <div class="footer-intro mb-4">
+              <a href="index.html">
+                <img src="images/main-logo.png" alt="logo">
+              </a>
+            </div> -->
+            <p>Born from bold ambition and relentless pursuit of perfection.</p>
+            <div class="social-links">
+              <ul class="list-unstyled d-flex flex-wrap gap-3">
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 24 24"><use xlink:href="#facebook"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 15 15"><use xlink:href="#twitter"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 15 15"><use xlink:href="#youtube"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 15 15"><use xlink:href="#pinterest"></use></svg></a></li>
+                <li><a href="#" class="text-secondary"><svg width="24" height="24" viewBox="0 0 15 15"><use xlink:href="#instagram"></use></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-002">
+            <h5 class="widget-title text-uppercase mb-4">Quick Links</h5>
+            <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
+              <li class="menu-item"><a href="index.html" class="item-anchor">Home</a></li>
+              <li class="menu-item"><a href="about.html" class="item-anchor">About</a></li>
+              <li class="menu-item"><a href="#" class="item-anchor">Services</a></li>
+              <li class="menu-item"><a href="#" class="item-anchor">Shop</a></li>
+              <li class="menu-item"><a href="contact.html" class="item-anchor">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-003">
+            <h5 class="widget-title text-uppercase mb-4">Help & Info</h5>
+            <ul class="menu-list list-unstyled text-uppercase border-animation-left fs-6">
+              <li class="menu-item"><a href="#" class="item-anchor">Track Your Order</a></li>
+              <li class="menu-item"><a href="#" class="item-anchor">Returns + Exchanges</a></li>
+              <li class="menu-item"><a href="#" class="item-anchor">Shipping + Delivery</a></li>
+              <li class="menu-item"><a href="contact.html" class="item-anchor">Contact Us</a></li>
+              <li class="menu-item"><a href="#" class="item-anchor">FAQs</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-menu footer-menu-004 border-animation-left">
+            <h5 class="widget-title text-uppercase mb-4">Contact Us</h5>
+            <p>Have a question? <a href="mailto:hello@Qahwa.com" class="item-anchor">hello@Qahwa.com</a></p>
+            <p>Need support? <a href="tel:+437201152780" class="item-anchor">+43 720 11 52 780</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="border-top py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 d-flex flex-wrap">
+            <div class="shipping">
+              <span>We ship with:</span>
+              <img src="images/arct-icon.png" alt="icon">
+              <img src="images/dhl-logo.png" alt="icon">
+            </div>
+            <div class="payment-option">
+              <span>Payment Option:</span>
+              <img src="images/visa-card.png" alt="card">
+              <img src="images/paypal-card.png" alt="card">
+              <img src="images/master-card.png" alt="card">
+            </div>
+          </div>
+          <div class="col-md-6 text-end">
+            <p>© Copyright 2022 Qahwa. All rights reserved. Design by
+              <a href="https://templatesjungle.com" target="_blank">TemplatesJungle</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/plugins.js"></script>
+  <script src="js/SmoothScroll.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="js/script.min.js"></script>
+
+  <script>
+    /* =========================================================
+       CONTACT PAGE — Custom JavaScript
+       ========================================================= */
+
+    (function ($) {
+
+      /* ---------- 1. Preloader (reuses homepage logic) -------- */
+      $(window).on('load', function () {
+        $('.preloader').addClass('loaded');
+      });
+
+      /* ---------- 2. Search popup (reuses homepage logic) ----- */
+      $(document).ready(function () {
+
+        // Search toggle
+        $('.search-button').on('click', function (e) {
+          e.preventDefault();
+          $('.search-popup').toggleClass('is-visible');
+        });
+        $('.search-popup').on('click', function (e) {
+          if ($(e.target).is('.search-popup')) {
+            $(this).removeClass('is-visible');
+          }
+        });
+        $(document).on('keyup', function (e) {
+          if (e.key === 'Escape') $('.search-popup').removeClass('is-visible');
+        });
+
+        /* ---------- 3. AOS init -------------------------------- */
+        AOS.init({ duration: 1000, once: true });
+
+        /* ---------- 4. Character counter for textarea ---------- */
+        const $msg    = $('#message');
+        const $count  = $('#charCount');
+
+        $msg.on('input', function () {
+          const len = $(this).val().length;
+          $count.text(len);
+          if (len >= 450) {
+            $count.css('color', '#c0392b');
+          } else if (len >= 20) {
+            $count.css('color', '#8C907E');
+          } else {
+            $count.css('color', '#aaa');
+          }
+        });
+
+        /* ---------- 5. Contact Form Validation & Submit -------- */
+        const $form       = $('#contactForm');
+        const $success    = $('#formSuccess');
+        const $submitBtn  = $('#submitBtn');
+        const $privacyErr = $('#privacyError');
+
+        $form.on('submit', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          let valid = true;
+
+          // HTML5 native validation
+          if (!this.checkValidity()) {
+            valid = false;
+          }
+
+          // Privacy checkbox custom message
+          if (!$('#privacy').is(':checked')) {
+            $privacyErr
+              .text('You must agree to the privacy policy.')
+              .css('display', 'block');
+            valid = false;
+          } else {
+            $privacyErr.css('display', 'none');
+          }
+
+          // Custom email format check
+          const emailVal = $('#email').val().trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(emailVal)) {
+            $('#email').addClass('is-invalid');
+            valid = false;
+          }
+
+          // Mark as validated for Bootstrap styles
+          $form.addClass('was-validated');
+
+          if (!valid) return;
+
+          // Simulate sending — show loading state
+          $submitBtn.prop('disabled', true);
+          $submitBtn.find('span').text('Sending…');
+
+          setTimeout(function () {
+            // Show success message
+            $form.fadeOut(300, function () {
+              $success.fadeIn(400);
+            });
+          }, 1200);
+        });
+
+        // Real-time field validation
+        $form.find('.form-control[required]').on('blur', function () {
+          if ($(this).val().trim().length > 0) {
+            if (this.checkValidity()) {
+              $(this).removeClass('is-invalid').addClass('is-valid');
+            } else {
+              $(this).removeClass('is-valid').addClass('is-invalid');
+            }
+          }
+        });
+
+        // Email specific real-time
+        $('#email').on('blur', function () {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (emailRegex.test($(this).val().trim())) {
+            $(this).removeClass('is-invalid').addClass('is-valid');
+          } else if ($(this).val().trim().length > 0) {
+            $(this).removeClass('is-valid').addClass('is-invalid');
+          }
+        });
+
+        /* ---------- 6. Newsletter form ------------------------- */
+        $('#nlForm').on('submit', function (e) {
+          e.preventDefault();
+          const email = $('#nlEmail').val().trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!emailRegex.test(email)) {
+            $('#nlEmail').css('border-bottom-color', '#c0392b');
+            return;
+          }
+
+          $('#nlEmail').css('border-bottom-color', '#8C907E');
+          $('#nlMsg').fadeIn(300);
+          $('#nlEmail').val('').prop('disabled', true);
+          $(this).find('.btn-nl').prop('disabled', true).text('Subscribed ✓');
+        });
+
+        /* ---------- 7. Smooth scroll to map on "View on Map" -- */
+        $('a[href="#map"]').on('click', function (e) {
+          e.preventDefault();
+          $('html, body').animate({ scrollTop: $('#map').offset().top - 80 }, 700, 'swing');
+        });
+
+      }); // end document.ready
+
+    })(jQuery);
+  </script>
+
+</body>
+</html>

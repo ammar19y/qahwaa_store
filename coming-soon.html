@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Coming Soon - Qahwa Fashion Store</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="TemplatesJungle">
+  <meta name="keywords" content="ecommerce,fashion,coming soon">
+  <meta name="description" content="Qahwa - Coming Soon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/leifa-serif" rel="stylesheet">
+  <style>
+    /* =============================================
+       RESET & VARIABLES
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --heading-font: "Marcellus", serif;
+      --body-font: "Jost", sans-serif;
+      --primary: #8C907E;
+      --primary-dark: #5e624e;
+      --black: #111;
+      --light: #F1F1F0;
+      --gray: #8f8f8f;
+      --white: #ffffff;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--body-font);
+      background: var(--black);
+      color: var(--white);
+      letter-spacing: 0.03rem;
+      position: relative;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* =============================================
+       PRELOADER
+    ============================================= */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .preloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .preloader-bar {
+      width: 180px;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .preloader-bar::after {
+      content: '';
+      position: absolute;
+      left: -100%;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      animation: barSlide 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes barSlide {
+      0%   { left: -100%; }
+      100% { left: 100%; }
+    }
+    .preloader-text {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.4);
+    }
+.logo {
+  font-family: 'Leifa Serif', serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #fff; /* نفس لون الـ SVG */
+  letter-spacing: 1px;
+}
+    /* =============================================
+       BACKGROUND LAYERS
+    ============================================= */
+
+    /* Ambient gradient orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .bg-orb.visible { opacity: 1; }
+    .bg-orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(140,144,126,0.18) 0%, transparent 70%);
+      top: -10%; left: -15%;
+      animation: orbFloat1 18s ease-in-out infinite;
+    }
+    .bg-orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(140,144,126,0.12) 0%, transparent 70%);
+      bottom: -10%; right: -10%;
+      animation: orbFloat2 22s ease-in-out infinite;
+    }
+    .bg-orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(200,205,190,0.07) 0%, transparent 70%);
+      top: 40%; left: 50%;
+      animation: orbFloat3 15s ease-in-out infinite;
+    }
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(40px, 60px) scale(1.05); }
+      66%       { transform: translate(-30px, 30px) scale(0.97); }
+    }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%       { transform: translate(-50px, -40px) scale(1.08); }
+    }
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate(-50%, 0) scale(1); }
+      50%       { transform: translate(-50%, -30px) scale(1.1); }
+    }
+
+    /* Noise grain texture overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    /* Thin horizontal rule lines (editorial grid feel) */
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+    }
+    .grid-line {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* =============================================
+       LAYOUT WRAPPER
+    ============================================= */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =============================================
+       NAVBAR (minimal — logo + social)
+    ============================================= */
+    .cs-nav {
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(-12px);
+      animation: fadeDown 0.7s ease 1.4s forwards;
+    }
+    @keyframes fadeDown {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cs-nav-logo svg { fill: #fff; }
+    .cs-nav-social {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .cs-nav-social a {
+      color: rgba(255,255,255,0.5);
+      transition: color 0.25s ease;
+      display: flex;
+      align-items: center;
+    }
+    .cs-nav-social a:hover { color: #fff; }
+
+    /* =============================================
+       MAIN CONTENT
+    ============================================= */
+    .cs-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 40px;
+      text-align: center;
+    }
+
+    /* Collection tag */
+    .cs-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--primary);
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 1.6s forwards;
+    }
+    .cs-tag::before,
+    .cs-tag::after {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--primary);
+    }
+
+    /* Big heading */
+    .cs-headline {
+      font-family: var(--heading-font);
+      font-size: clamp(3.2rem, 10vw, 9rem);
+      line-height: 0.92;
+      color: var(--white);
+      margin-bottom: 0;
+      overflow: hidden;
+    }
+    .cs-headline .line {
+      display: block;
+      overflow: hidden;
+    }
+    .cs-headline .line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: revealLine 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .cs-headline .line:nth-child(1) .line-inner { animation-delay: 1.7s; }
+    .cs-headline .line:nth-child(2) .line-inner { animation-delay: 1.85s; }
+    .cs-headline .line:nth-child(3) .line-inner { animation-delay: 2.0s; }
+    @keyframes revealLine {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Accent italic word */
+    .cs-headline em {
+      font-style: italic;
+      color: var(--primary);
+      font-family: var(--heading-font);
+    }
+
+    /* Sub-copy */
+    .cs-sub {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.45);
+      max-width: 420px;
+      line-height: 1.75;
+      margin: 36px auto 52px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 2.2s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       COUNTDOWN TIMER
+    ============================================= */
+    .countdown-wrap {
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 2.3s forwards;
+    }
+    .countdown {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(16px, 4vw, 48px);
+    }
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .countdown-item:not(:last-child)::after {
+      content: ':';
+      position: absolute;
+      right: clamp(-14px, -2.5vw, -28px);
+      top: 4px;
+      font-family: var(--heading-font);
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: rgba(255,255,255,0.2);
+      line-height: 1;
+    }
+    .countdown-number {
+      font-family: var(--heading-font);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1;
+      color: var(--white);
+      min-width: clamp(60px, 8vw, 110px);
+      text-align: center;
+      position: relative;
+    }
+    /* Flip card effect */
+    .countdown-number span {
+      display: block;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .countdown-number span.flip {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    .countdown-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* Progress bar under timer */
+    .progress-ring-wrap {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+    }
+    .progress-bar-track {
+      width: clamp(160px, 40vw, 320px);
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 1s ease;
+      width: 0%;
+    }
+    .progress-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.3);
+      white-space: nowrap;
+    }
+
+    /* =============================================
+       EMAIL SUBSCRIBE
+    ============================================= */
+    .cs-subscribe {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 48px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 2.5s forwards;
+    }
+    .cs-subscribe-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 14px;
+    }
+    .cs-subscribe-form {
+      display: flex;
+      gap: 0;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: border-color 0.3s ease;
+    }
+    .cs-subscribe-form:focus-within {
+      border-color: var(--primary);
+    }
+    .cs-subscribe-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 14px 20px;
+      font-family: var(--body-font);
+      font-size: 0.88rem;
+      color: #fff;
+      outline: none;
+      letter-spacing: 0.03em;
+    }
+    .cs-subscribe-form input::placeholder { color: rgba(255,255,255,0.25); }
+    .cs-subscribe-form button {
+      background: var(--primary);
+      border: none;
+      padding: 14px 24px;
+      font-family: var(--body-font);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      white-space: nowrap;
+    }
+    .cs-subscribe-form button:hover { background: var(--primary-dark); }
+
+    /* Success state */
+    .cs-subscribe-success {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      justify-content: center;
+      padding: 14px 0;
+    }
+    .cs-subscribe-success.show { display: flex; }
+    .cs-subscribe-success svg { flex-shrink: 0; }
+
+    /* =============================================
+       FEATURE PILLS / HINTS
+    ============================================= */
+    .cs-hints {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 2.7s forwards;
+      margin-bottom: 16px;
+    }
+    .cs-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      padding: 7px 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.25s ease;
+    }
+    .cs-hint:hover {
+      border-color: rgba(140,144,126,0.4);
+      color: rgba(255,255,255,0.7);
+    }
+    .cs-hint svg { color: var(--primary); }
+
+    /* =============================================
+       LARGE BACKGROUND TEXT (watermark)
+    ============================================= */
+    .cs-watermark {
+      position: fixed;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--heading-font);
+      font-size: clamp(6rem, 20vw, 22rem);
+      line-height: 1;
+      color: rgba(255,255,255,0.025);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      opacity: 0;
+      animation: fadeWater 1s ease 2s forwards;
+    }
+    @keyframes fadeWater {
+      to { opacity: 1; }
+    }
+
+    /* =============================================
+       COLLECTION PREVIEW STRIP
+       (floating product silhouettes)
+    ============================================= */
+    .preview-strip {
+      position: fixed;
+      right: -240px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 3;
+      transition: right 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .preview-strip.visible { right: 24px; }
+    .preview-card {
+      width: 120px;
+      height: 152px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .preview-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(30%);
+      transition: filter 0.3s ease, transform 0.4s ease;
+    }
+    .preview-card:hover img {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+    .preview-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,17,17,0.7) 0%, transparent 50%);
+    }
+    .preview-card-label {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.8);
+    }
+
+    @media (max-width: 1200px) {
+      .preview-strip { display: none; }
+    }
+
+    /* =============================================
+       FOOTER BAR
+    ============================================= */
+    .cs-footer {
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      opacity: 0;
+      animation: fadeUp 0.6s ease 2.8s forwards;
+      position: relative;
+      z-index: 2;
+    }
+    .cs-footer p {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.04em;
+    }
+    .cs-footer a { color: rgba(255,255,255,0.35); transition: color 0.2s ease; }
+    .cs-footer a:hover { color: rgba(255,255,255,0.7); }
+    .cs-footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .cs-footer-links a {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.25);
+      transition: color 0.2s ease;
+    }
+    .cs-footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* =============================================
+       CURSOR DOT
+    ============================================= */
+    .cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, opacity 0.3s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(140,144,126,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease, transform 0.12s ease, border-color 0.3s ease;
+    }
+    .cursor-ring.hovered {
+      width: 48px;
+      height: 48px;
+      border-color: rgba(140,144,126,0.8);
+    }
+    @media (max-width: 991px) {
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 767px) {
+      .cs-nav { padding: 20px 20px; }
+      .cs-footer { padding: 20px 20px; }
+      .cs-hint { font-size: 0.65rem; padding: 6px 10px; }
+    }
+    @media (max-width: 480px) {
+      .cs-subscribe-form { flex-direction: column; }
+      .cs-subscribe-form button { width: 100%; text-align: center; padding: 12px; }
+      .countdown-item:not(:last-child)::after { display: none; }
+    }
+
+    /* =============================================
+       NOTIFY TOAST
+    ============================================= */
+    .toast-msg {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--white);
+      color: var(--black);
+      padding: 12px 28px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 9990;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SVG SPRITE -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <defs>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47Z"/>
+      </symbol>
+      <symbol id="instagram" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M11 3.5h1M4.5.5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Zm3 10a3 3 0 1 1 0-6a3 3 0 0 1 0 6Z"/>
+      </symbol>
+      <symbol id="facebook" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="M7.5 14.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Zm0 0v-8a2 2 0 0 1 2-2h.5m-5 4h5"/>
+      </symbol>
+      <symbol id="twitter" viewBox="0 0 15 15">
+        <path fill="currentColor" d="m14.478 1.5l.5-.033a.5.5 0 0 0-.871-.301l.371.334Zm-.498 2.959a.5.5 0 1 0-1 0h1Zm-6.49.082h-.5h.5Zm0 .959h.5h-.5Zm-6.99 7V12a.5.5 0 0 0-.278.916L.5 12.5Zm.998-11l.469-.175a.5.5 0 0 0-.916-.048l.447.223Zm3.994 9l.354.353a.5.5 0 0 0-.195-.827l-.159.474Zm7.224-8.027l-.37.336l.18.199l.265-.04l-.075-.495Zm1.264-.94c.051.778.003 1.25-.123 1.606c-.122.345-.336.629-.723 1l.692.722c.438-.42.776-.832.974-1.388c.193-.546.232-1.178.177-2.006l-.998.066Zm0 3.654V4.46h-1v.728h1Zm-6.99-.646V5.5h1v-.959h-1Zm0 .959V6h1v-.5h-1ZM10.525 1a3.539 3.539 0 0 0-3.537 3.541h1A2.539 2.539 0 0 1 10.526 2V1Zm2.454 4.187C12.98 9.503 9.487 13 5.18 13v1c4.86 0 8.8-3.946 8.8-8.813h-1ZM1.03 1.675C1.574 3.127 3.614 6 7.49 6V5C4.174 5 2.421 2.54 1.966 1.325l-.937.35Zm.021-.398C.004 3.373-.157 5.407.604 7.139c.759 1.727 2.392 3.055 4.73 3.835l.317-.948c-2.155-.72-3.518-1.892-4.132-3.29c-.612-1.393-.523-3.11.427-5.013l-.895-.446Zm4.087 8.87C4.536 10.75 2.726 12 .5 12v1c2.566 0 4.617-1.416 5.346-2.147l-.708-.706Zm7.949-8.009A3.445 3.445 0 0 0 10.526 1v1c.721 0 1.37.311 1.82.809l.74-.671Zm-.296.83a3.513 3.513 0 0 0 2.06-1.134l-.744-.668a2.514 2.514 0 0 1-1.466.813l.15.989ZM.222 12.916C1.863 14.01 3.583 14 5.18 14v-1c-1.63 0-3.048-.011-4.402-.916l-.556.832Z"/>
+      </symbol>
+      <symbol id="pinterest" viewBox="0 0 15 15">
+        <path fill="none" stroke="currentColor" d="m4.5 13.5l3-7m-3.236 3a2.989 2.989 0 0 1-.764-2V7A3.5 3.5 0 0 1 7 3.5h1A3.5 3.5 0 0 1 11.5 7v.5a3 3 0 0 1-3 3a2.081 2.081 0 0 1-1.974-1.423L6.5 9m1 5.5a7 7 0 1 1 0-14a7 7 0 0 1 0 14Z"/>
+      </symbol>
+      <symbol id="shopping-bag" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path d="M3.977 9.84A2 2 0 0 1 5.971 8h12.058a2 2 0 0 1 1.994 1.84l.803 10A2 2 0 0 1 18.833 22H5.167a2 2 0 0 1-1.993-2.16l.803-10Z"/>
+          <path d="M16 11V6a4 4 0 0 0-4-4v0a4 4 0 0 0-4 4v5"/>
+        </g>
+      </symbol>
+      <symbol id="arrow-cycle" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path d="M22 12c0 6-4.39 10-9.806 10C7.792 22 4.24 19.665 3 16m-1-4C2 6 6.39 2 11.806 2C16.209 2 19.76 4.335 21 8"/>
+          <path d="m7 17l-4-1l-1 4M17 7l4 1l1-4"/>
+        </g>
+      </symbol>
+      <symbol id="gift" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <rect width="18" height="14" x="3" y="8" rx="2"/>
+          <path d="M12 5a3 3 0 1 0-3 3m6 0a3 3 0 1 0-3-3m0 0v17m9-7H3"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =============================================
+       CURSOR
+  ============================================= -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- =============================================
+       PRELOADER
+  ============================================= -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+          <div class="logo">
+  Qahwa
+</div>
+      <div class="preloader-bar"></div>
+      <span class="preloader-text">Loading</span>
+    </div>
+  </div>
+
+  <!-- =============================================
+       AMBIENT BACKGROUND
+  ============================================= -->
+  <div class="bg-orb bg-orb-1" id="orb1"></div>
+  <div class="bg-orb bg-orb-2" id="orb2"></div>
+  <div class="bg-orb bg-orb-3" id="orb3"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- Grid lines -->
+  <div class="grid-lines" aria-hidden="true">
+    <div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div>
+  </div>
+
+  <!-- Background watermark -->
+  <div class="cs-watermark" aria-hidden="true">Qahwa</div>
+
+  <!-- Collection preview strip (desktop only) -->
+  <div class="preview-strip" id="previewStrip">
+    <div class="preview-card">
+      <img src="images/product-item-1.jpg" alt="New Arrival"
+           onerror="this.parentElement.style.background='rgba(140,144,126,0.15)';this.style.display='none';">
+      <div class="preview-card-overlay"></div>
+      <div class="preview-card-label">New Arrival</div>
+    </div>
+    <div class="preview-card">
+      <img src="images/product-item-3.jpg" alt="New Arrival"
+           onerror="this.parentElement.style.background='rgba(140,144,126,0.12)';this.style.display='none';">
+      <div class="preview-card-overlay"></div>
+      <div class="preview-card-label">Coming Soon</div>
+    </div>
+    <div class="preview-card">
+      <img src="images/product-item-5.jpg" alt="New Arrival"
+           onerror="this.parentElement.style.background='rgba(140,144,126,0.10)';this.style.display='none';">
+      <div class="preview-card-overlay"></div>
+      <div class="preview-card-label">SS 2025</div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <!-- =============================================
+       PAGE WRAPPER
+  ============================================= -->
+  <div class="page-wrapper">
+
+    <!-- NAV -->
+    <nav class="cs-nav">
+     <div class="logo">
+  Qahwa
+</div>
+      <nav class="cs-nav-social" aria-label="Social media">
+        <a href="#" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 15 15"><use xlink:href="#instagram"></use></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 15 15"><use xlink:href="#facebook"></use></svg>
+        </a>
+        <a href="#" aria-label="Twitter / X">
+          <svg width="18" height="18" viewBox="0 0 15 15"><use xlink:href="#twitter"></use></svg>
+        </a>
+        <a href="#" aria-label="Pinterest">
+          <svg width="18" height="18" viewBox="0 0 15 15"><use xlink:href="#pinterest"></use></svg>
+        </a>
+      </nav>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="cs-main">
+
+      <!-- Collection tag -->
+      <div class="cs-tag" aria-label="New collection announcement">
+        New Collection
+      </div>
+
+      <!-- Big headline -->
+      <h1 class="cs-headline" aria-label="Something beautiful is coming">
+        <span class="line"><span class="line-inner">Something</span></span>
+        <span class="line"><span class="line-inner"><em>Beautiful</em></span></span>
+        <span class="line"><span class="line-inner">Is Coming</span></span>
+      </h1>
+
+      <!-- Sub copy -->
+      <p class="cs-sub">
+        We're crafting something extraordinary. Our new collection arrives with refined silhouettes, premium materials and timeless elegance.
+      </p>
+
+      <!-- =========================================
+           COUNTDOWN
+      ========================================= -->
+      <div class="countdown-wrap">
+        <div class="countdown" role="timer" aria-live="polite" aria-label="Countdown to launch">
+          <div class="countdown-item">
+            <div class="countdown-number" id="cdDays"><span>00</span></div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="cdHours"><span>00</span></div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="cdMins"><span>00</span></div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="cdSecs"><span>00</span></div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-ring-wrap">
+          <span class="progress-label">Campaign Progress</span>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-label" id="progressPct">0%</span>
+        </div>
+      </div>
+
+      <!-- =========================================
+           SUBSCRIBE
+      ========================================= -->
+      <div class="cs-subscribe">
+        <p class="cs-subscribe-label">Notify me when we launch</p>
+        <div class="cs-subscribe-form" id="subscribeForm" role="form" aria-label="Email notification signup">
+          <input type="email" id="emailInput" placeholder="Enter your email address"
+                 aria-label="Email address" autocomplete="email">
+          <button type="button" onclick="handleSubscribe()" aria-label="Notify me">
+            Notify Me
+          </button>
+        </div>
+        <div class="cs-subscribe-success" id="subscribeSuccess" role="alert">
+          <svg width="16" height="16" viewBox="0 0 24 24"><use xlink:href="#check"></use></svg>
+          You're on the list! We'll notify you at launch.
+        </div>
+      </div>
+
+      <!-- Feature hints -->
+      <div class="cs-hints" role="list">
+        <span class="cs-hint" role="listitem">
+          <svg width="14" height="14" viewBox="0 0 24 24"><use xlink:href="#shopping-bag"></use></svg>
+          New Arrivals
+        </span>
+        <span class="cs-hint" role="listitem">
+          <svg width="14" height="14" viewBox="0 0 24 24"><use xlink:href="#arrow-cycle"></use></svg>
+          Free Returns
+        </span>
+        <span class="cs-hint" role="listitem">
+          <svg width="14" height="14" viewBox="0 0 24 24"><use xlink:href="#gift"></use></svg>
+          Gift Wrapping
+        </span>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="cs-footer">
+      <p>© 2024 Qahwa. All rights reserved.</p>
+      <nav class="cs-footer-links" aria-label="Footer links">
+        <a href="index.html">Home</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact</a>
+        <a href="checkout.html">Shop Now</a>
+      </nav>
+    </footer>
+
+  </div><!-- /page-wrapper -->
+
+  <script>
+    /* =============================================
+       PRELOADER
+    ============================================= */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('loaded');
+        // Reveal ambient orbs
+        document.getElementById('orb1').classList.add('visible');
+        document.getElementById('orb2').classList.add('visible');
+        document.getElementById('orb3').classList.add('visible');
+        // Reveal preview strip after delay
+        setTimeout(() => {
+          document.getElementById('previewStrip').classList.add('visible');
+        }, 1000);
+      }, 1400);
+    });
+
+    /* =============================================
+       CUSTOM CURSOR
+    ============================================= */
+    const dot  = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let ringX = 0, ringY = 0;
+    let dotX = 0, dotY = 0;
+
+    document.addEventListener('mousemove', e => {
+      dotX = e.clientX; dotY = e.clientY;
+      dot.style.left  = dotX + 'px';
+      dot.style.top   = dotY + 'px';
+    });
+
+    // Smooth ring follow
+    function animateRing() {
+      ringX += (dotX - ringX) * 0.12;
+      ringY += (dotY - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top  = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Expand on hoverable elements
+    document.querySelectorAll('a, button, input, .cs-hint').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+    });
+
+    /* =============================================
+       COUNTDOWN TIMER
+       Target: 45 days from today
+    ============================================= */
+    const launchDate = new Date();
+    launchDate.setDate(launchDate.getDate() + 45);
+
+    // Campaign start (90 days ago for progress bar)
+    const campaignStart = new Date();
+    campaignStart.setDate(campaignStart.getDate() - 45);
+    const totalDuration = launchDate - campaignStart;
+
+    let prevSecs = -1;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function flipNumber(el, newVal) {
+      const span = el.querySelector('span');
+      const current = span.textContent;
+      if (current === newVal) return;
+      span.classList.add('flip');
+      setTimeout(() => {
+        span.textContent = newVal;
+        span.classList.remove('flip');
+      }, 200);
+    }
+
+    function updateCountdown() {
+      const now  = new Date();
+      const diff = launchDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').querySelector('span').textContent  = '00';
+        document.getElementById('cdHours').querySelector('span').textContent = '00';
+        document.getElementById('cdMins').querySelector('span').textContent  = '00';
+        document.getElementById('cdSecs').querySelector('span').textContent  = '00';
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('progressPct').textContent = '100%';
+        return;
+      }
+
+      const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+      flipNumber(document.getElementById('cdDays'),  pad(days));
+      flipNumber(document.getElementById('cdHours'), pad(hours));
+      flipNumber(document.getElementById('cdMins'),  pad(mins));
+      flipNumber(document.getElementById('cdSecs'),  pad(secs));
+
+      // Progress bar
+      const elapsed = now - campaignStart;
+      const pct = Math.min(100, Math.round((elapsed / totalDuration) * 100));
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressPct').textContent  = pct + '%';
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =============================================
+       EMAIL SUBSCRIBE
+    ============================================= */
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    }
+
+    function showToast(msg, duration = 3000) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    function handleSubscribe() {
+      const input = document.getElementById('emailInput');
+      const email = input.value.trim();
+
+      if (!validateEmail(email)) {
+        input.style.borderLeft = '3px solid #c0392b';
+        input.focus();
+        showToast('Please enter a valid email address.');
+        setTimeout(() => { input.style.borderLeft = ''; }, 2000);
+        return;
+      }
+
+      // Simulate submit
+      const form    = document.getElementById('subscribeForm');
+      const success = document.getElementById('subscribeSuccess');
+      form.style.display = 'none';
+      success.classList.add('show');
+      showToast('You\'re on the list!');
+    }
+
+    // Allow Enter key
+    document.getElementById('emailInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSubscribe();
+    });
+  </script>
+
+</body>
+</html>
